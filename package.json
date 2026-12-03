@@ -15,7 +15,8 @@
     "lint:staged": "eslint --no-warn-ignored",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "format:staged": "prettier --write --ignore-unknown"
+    "format:staged": "prettier --write --ignore-unknown",
+    "release": "node packages/release/dist/cli.js"
   },
   "devDependencies": {
     "@helderberto/eslint-config": "workspace:*",
