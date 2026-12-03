@@ -1,0 +1,47 @@
+# Plan
+
+## Settled
+
+| Topic | Decision |
+|---|---|
+| Prettier | single quotes, semicolons, `printWidth: 100` |
+| ESLint | `curly: all`, `@typescript-eslint/max-params` 2, `max-lines` 200, no `any`, no enums, named exports only, no `export *`, `prefer-const`, `no-else-return`, `no-lonely-if`, `import-x/no-cycle` |
+| TypeScript | `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`; `node-app` adds `nodenext` and `erasableSyntaxOnly` |
+| Alias | `@/*`; `#/*` for Node apps that run TypeScript natively |
+| Tests | Vitest with globals and automatic mock, env and global resets; jsdom for React; v8 coverage |
+| Hooks | lefthook, commitlint with Conventional Commits |
+| Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external |
+| Releases | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer |
+| Dependencies | exact versions, pnpm catalog, Renovate |
+| Scripts | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps |
+
+## Build order
+
+Each step is test-first, and each package has tests beside its code.
+
+1. Workspace root: pnpm workspace and catalog, `.tool-versions`, `.npmrc`, lefthook, commitlint, `.editorconfig`. The repo lints itself with its own packages.
+2. `prettier-config`: a test formats a sample file.
+3. `tsconfig`: tests run `tsc` on fixtures that must pass or fail per profile.
+4. `eslint-config`: a table of fixture files and the rule each must trigger, as in corpore's `eslint-fixtures`.
+5. `vitest-config`, then `vite-config` and `tsdown-config`.
+6. `lefthook-config`, `commitlint-config`, `renovate-config`.
+7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
+8. Reusable CI workflow: actions pinned to a SHA, `contents: read`, typecheck, lint, format check, test; a React version matrix for libraries.
+9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`.
+
+Packages ship compiled JavaScript: Node won't strip types inside `node_modules`.
+
+## Moving projects over
+
+One project at a time, each in its own pull request:
+
+1. sandwright (`node-app`): smallest, already closest to the standard.
+2. use-clipboard-api, then use-is-mounted-ref (`react-library`): tsup or Vite library mode to tsdown, semantic-release to `release`, husky to lefthook.
+3. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`, add commitlint.
+4. corpore (`node-app` api, `react-app` web, keeps its boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, its `corpore/max-params` rule to the shared one, keeping its 375 suppressions.
+
+## To check before building
+
+- Why use-clipboard-api's AGENTS.md blocks tsdown.
+- That the shared `max-params` rule matches corpore's: `this` doesn't count, inline callbacks are exempt.
+- typescript-eslint needs the TypeScript 6 API under the name `typescript`, while `tsc` runs TypeScript 7. sandwright aliases both; the ESLint package must allow for it.
