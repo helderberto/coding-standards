@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
 ### Added
 
 - `node-bundled-app` preset, for Node apps a bundler builds.
@@ -26,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helderberto/max-params` rule: two parameters at most, not counting `this` or inline callbacks.
 - `ts-library` preset: no extensions on relative imports, browser and Node globals.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.1.1...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.2.0...HEAD
+[0.2.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.1.1...@helderberto/eslint-config@0.2.0
 [0.1.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.1.0...@helderberto/eslint-config@0.1.1
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Feslint-config%400.1.0
