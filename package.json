@@ -13,12 +13,9 @@
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "format:staged": "prettier --write --ignore-unknown",
-    "lint:commit": "commitlint --edit"
+    "format:staged": "prettier --write --ignore-unknown"
   },
   "devDependencies": {
-    "@commitlint/cli": "catalog:",
-    "@commitlint/config-conventional": "catalog:",
     "@helderberto/prettier-config": "workspace:*",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
@@ -26,11 +23,6 @@
     "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
   },
   "prettier": "@helderberto/prettier-config"
 }

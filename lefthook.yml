@@ -3,8 +3,3 @@ pre-commit:
     - name: format
       run: pnpm format:staged {staged_files}
       stage_fixed: true
-
-commit-msg:
-  jobs:
-    - name: commitlint
-      run: pnpm lint:commit {1}
