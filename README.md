@@ -17,7 +17,7 @@ Shared standards for every project I build: Node apps, React apps and React libr
 | `@helderberto/lefthook-config` | one config                               |
 | `@helderberto/release`         | the release tool: draft, edit, cut       |
 
-The written conventions (`AGENTS.md`) live in this repo too.
+The written conventions live in [`agents/`](./agents/), as sections for a project's `AGENTS.md`.
 
 ## One profile per project
 

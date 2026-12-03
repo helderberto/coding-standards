@@ -151,6 +151,10 @@ The build writes `dist/index.mjs`, `dist/index.cjs` and their declarations, each
 }
 ```
 
+## `AGENTS.md`
+
+Copy [`agents/general.md`](../agents/general.md) and the profile's file ([`node-app`](../agents/node-app.md), [`react-app`](../agents/react-app.md), [`react-library`](../agents/react-library.md)) into the project's `AGENTS.md`. They hold what the linters can't enforce. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
+
 ## Releases
 
 ```sh
