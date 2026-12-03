@@ -92,12 +92,9 @@ async function allPackages(root: string): Promise<Workspace> {
     .filter((pattern) => pattern.startsWith('!'))
     .map((pattern) => join(root, pattern.slice(1)));
   const dirs = (await Promise.all(included.map((pattern) => expand({ root, pattern })))).flat();
-  const withManifest = [];
-  for (const dir of dirs) {
-    if (!excluded.includes(dir) && (await exists(join(dir, 'package.json')))) {
-      withManifest.push(dir);
-    }
-  }
+  const candidates = dirs.filter((dir) => !excluded.includes(dir));
+  const hasManifest = await Promise.all(candidates.map((dir) => exists(join(dir, 'package.json'))));
+  const withManifest = candidates.filter((_, index) => hasManifest[index]);
   const packages = await Promise.all(withManifest.map((dir) => packageAt({ root, dir })));
   return { monorepo: true, packages };
 }
