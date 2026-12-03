@@ -3,9 +3,8 @@ import { defineConfig } from 'eslint/config';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
-import { base } from './base.ts';
+import { base, BUNDLED_EXTENSIONS } from './base.ts';
 
-const SCRIPT_EXTENSIONS = { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' } as const;
 const hooks = reactHooks.configs.flat.recommended;
 const eslintReactRules = eslintReact.rules ?? {};
 
@@ -17,7 +16,7 @@ const duplicateHookRules = Object.keys(hooks.rules ?? {})
 
 export const react = defineConfig(
   base({
-    extensions: ['error', 'always', { ignorePackages: true, pattern: SCRIPT_EXTENSIONS }],
+    extensions: BUNDLED_EXTENSIONS,
     globals: globals.browser,
   }),
   eslintReact.configs['recommended-typescript'],

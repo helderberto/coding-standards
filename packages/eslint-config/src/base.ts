@@ -14,6 +14,13 @@ const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
 const CONFIG_FILES = ['**/*.config.*'];
 const MODULE_EXTENSIONS = ['.ts', '.tsx', '.cts', '.mts', '.js', '.jsx', '.cjs', '.mjs'];
 
+// A bundler resolves relative imports without an extension; other files, such as CSS, keep theirs.
+export const BUNDLED_EXTENSIONS: Linter.RuleEntry = [
+  'error',
+  'always',
+  { ignorePackages: true, pattern: { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' } },
+];
+
 interface BaseOptions {
   extensions: Linter.RuleEntry;
   globals: Linter.Globals;

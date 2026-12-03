@@ -20,6 +20,10 @@
     "./react-library": {
       "types": "./dist/react-library.d.ts",
       "default": "./dist/react-library.js"
+    },
+    "./ts-library": {
+      "types": "./dist/ts-library.d.ts",
+      "default": "./dist/ts-library.js"
     }
   },
   "files": [
