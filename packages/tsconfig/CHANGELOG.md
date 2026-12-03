@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `node-bundled-app` preset, for Node apps a bundler builds.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed

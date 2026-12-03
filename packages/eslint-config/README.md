@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@helderberto/eslint-config)](https://www.npmjs.com/package/@helderberto/eslint-config)
 
-ESLint 10 flat configs for the `node-app`, `react-app`, `react-library` and `ts-library` profiles.
+ESLint 10 flat configs for the `node-app`, `node-bundled-app`, `react-app`, `react-library` and `ts-library` profiles.
 
 Every preset turns on:
 
@@ -17,6 +17,7 @@ Prettier's config comes last, so ESLint reports no formatting.
 | Preset                       | Relative imports | Adds                                                     |
 | ---------------------------- | ---------------- | -------------------------------------------------------- |
 | `node-app`                   | end in `.ts`     | Node globals                                             |
+| `node-bundled-app`           | no extension     | Node globals                                             |
 | `react-app`, `react-library` | no extension     | browser globals, `@eslint-react` and `react-hooks` rules |
 | `ts-library`                 | no extension     | browser and Node globals                                 |
 
@@ -35,6 +36,15 @@ npm install -D @helderberto/eslint-config eslint typescript
 import { nodeApp } from '@helderberto/eslint-config/node-app';
 
 export default [{ ignores: ['dist/'] }, ...nodeApp];
+```
+
+### `node-bundled-app`
+
+```js
+// eslint.config.js
+import { nodeBundledApp } from '@helderberto/eslint-config/node-bundled-app';
+
+export default [{ ignores: ['dist/'] }, ...nodeBundledApp];
 ```
 
 ### `react-app`

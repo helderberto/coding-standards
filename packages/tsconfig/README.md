@@ -2,16 +2,17 @@
 
 [![npm](https://img.shields.io/npm/v/@helderberto/tsconfig)](https://www.npmjs.com/package/@helderberto/tsconfig)
 
-TypeScript presets for the `node-app`, `react-app`, `react-library` and `ts-library` profiles.
+TypeScript presets for the `node-app`, `node-bundled-app`, `react-app`, `react-library` and `ts-library` profiles.
 
 Every preset sets `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax`, and loads Node and Vitest globals types.
 
-| Preset          | Resolution | Adds                                                                                       |
-| --------------- | ---------- | ------------------------------------------------------------------------------------------ |
-| `node-app`      | `nodenext` | `erasableSyntaxOnly`; relative imports end in `.ts`, since Node runs the TypeScript itself |
-| `react-app`     | `bundler`  | JSX, DOM types, jest-dom matchers                                                          |
-| `react-library` | `bundler`  | JSX, DOM types, jest-dom matchers, declarations                                            |
-| `ts-library`    | `bundler`  | DOM types, declarations                                                                    |
+| Preset             | Resolution | Adds                                                                                       |
+| ------------------ | ---------- | ------------------------------------------------------------------------------------------ |
+| `node-app`         | `nodenext` | `erasableSyntaxOnly`; relative imports end in `.ts`, since Node runs the TypeScript itself |
+| `node-bundled-app` | `bundler`  | Node types, no DOM; relative imports have no extension, since a bundler builds the app     |
+| `react-app`        | `bundler`  | JSX, DOM types, jest-dom matchers                                                          |
+| `react-library`    | `bundler`  | JSX, DOM types, jest-dom matchers, declarations                                            |
+| `ts-library`       | `bundler`  | DOM types, declarations                                                                    |
 
 ## Install
 

@@ -21,5 +21,6 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0006](./adr/0006-tsdown-for-libraries.md)               | tsdown builds the libraries                                                             |
 | [0007](./adr/0007-vendor-neutral-conventions.md)         | Written conventions ship as `AGENTS.md`, for any agent                                  |
 | [0008](./adr/0008-ts-library-profile.md)                 | A fourth profile, `ts-library`, for TypeScript libraries without React                  |
+| [0009](./adr/0009-node-bundled-app-profile.md)           | A fifth profile, `node-bundled-app`, for Node apps a bundler builds                     |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.

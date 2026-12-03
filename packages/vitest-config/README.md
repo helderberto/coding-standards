@@ -2,11 +2,11 @@
 
 [![npm](https://img.shields.io/npm/v/@helderberto/vitest-config)](https://www.npmjs.com/package/@helderberto/vitest-config)
 
-Vitest presets for the `node-app`, `react-app`, `react-library` and `ts-library` profiles.
+Vitest presets for the `node-app`, `node-bundled-app`, `react-app`, `react-library` and `ts-library` profiles.
 
 Every preset turns globals on, resets mocks, env and globals between tests, and measures coverage with v8.
 
-`node-app` and `ts-library` run in Node. `react-app` and `react-library` run in jsdom, with:
+`node-app`, `node-bundled-app` and `ts-library` run in Node. `react-app` and `react-library` run in jsdom, with:
 
 - jest-dom matchers
 - Testing Library cleanup after each test
@@ -34,6 +34,16 @@ import { nodeApp } from '@helderberto/vitest-config/node-app';
 import { defineConfig, mergeConfig } from 'vitest/config';
 
 export default mergeConfig(nodeApp, defineConfig({}));
+```
+
+### `node-bundled-app`
+
+```ts
+// vitest.config.ts
+import { nodeBundledApp } from '@helderberto/vitest-config/node-bundled-app';
+import { defineConfig, mergeConfig } from 'vitest/config';
+
+export default mergeConfig(nodeBundledApp, defineConfig({}));
 ```
 
 ### `react-app`

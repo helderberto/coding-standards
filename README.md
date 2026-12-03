@@ -4,16 +4,16 @@ Shared configs for every project I build: Node apps, React apps, React libraries
 
 ## Packages
 
-| Package                                                      | Presets                                                |
-| ------------------------------------------------------------ | ------------------------------------------------------ |
-| [`@helderberto/prettier-config`](./packages/prettier-config) | one config                                             |
-| [`@helderberto/tsconfig`](./packages/tsconfig)               | `node-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/eslint-config`](./packages/eslint-config)     | `node-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/vitest-config`](./packages/vitest-config)     | `node-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/vite-config`](./packages/vite-config)         | `react-app`                                            |
-| [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                          |
-| [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                             |
-| [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                             |
+| Package                                                      | Presets                                                                    |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| [`@helderberto/prettier-config`](./packages/prettier-config) | one config                                                                 |
+| [`@helderberto/tsconfig`](./packages/tsconfig)               | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/eslint-config`](./packages/eslint-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/vitest-config`](./packages/vitest-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/vite-config`](./packages/vite-config)         | `react-app`                                                                |
+| [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                                              |
+| [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                                                 |
+| [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                                                 |
 
 Each package's README shows its install command and config file.
 
@@ -48,12 +48,13 @@ Then add the scripts the hooks and CI call:
 
 Last, the project picks one profile and uses that preset name in every config. Some profiles add a package:
 
-| Profile         | For                                    | Adds            |
-| --------------- | -------------------------------------- | --------------- |
-| `node-app`      | a Node app that runs TypeScript itself | none            |
-| `react-app`     | a React app built with Vite            | `vite-config`   |
-| `react-library` | a React component or hook library      | `tsdown-config` |
-| `ts-library`    | a TypeScript library without React     | `tsdown-config` |
+| Profile            | For                                               | Adds            |
+| ------------------ | ------------------------------------------------- | --------------- |
+| `node-app`         | a Node app that runs TypeScript itself            | none            |
+| `node-bundled-app` | a Node app that a bundler, such as tsdown, builds | none            |
+| `react-app`        | a React app built with Vite                       | `vite-config`   |
+| `react-library`    | a React component or hook library                 | `tsdown-config` |
+| `ts-library`       | a TypeScript library without React                | `tsdown-config` |
 
 Each package's README holds the config file to add: `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `lefthook.yml`, and `vite.config.ts` or `tsdown.config.ts`.
 

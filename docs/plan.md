@@ -31,7 +31,7 @@ Each step is test-first, and each package has tests beside its code.
    - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
    - Every package sets `"publishConfig": { "access": "public" }`.
 8. CI for this repo only, kept cheap: one job, actions pinned to a SHA, Node from `.tool-versions`, `contents: read`, typecheck, lint, format check, test. `release.yml` cuts, tags, publishes through trusted publishing and creates GitHub releases. Projects keep their own CI.
-9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`, `ts-library`.
+9. `AGENTS.md` sections: general, `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library`.
 
 Packages ship compiled JavaScript: Node won't strip types inside `node_modules`.
 
