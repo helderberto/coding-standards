@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - `release` CLI for npm and pnpm projects, single-package or monorepo.
@@ -14,4 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `cut` picks the version per Keep a Changelog and SemVer, bumps, commits and tags.
 - `publish` publishes what npm doesn't have yet, through trusted publishing in CI.
 
-[unreleased]: https://github.com/helderberto/coding-standards/commits/main
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.0...HEAD
+[0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Frelease%400.1.0
