@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
 ### Fixed
 
 - The README documents install, presets and setup, with an npm version badge.
@@ -17,5 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `react-app` preset: the React plugin and the `@/` alias.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/vite-config@0.1.0...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/vite-config@0.1.1...HEAD
+[0.1.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/vite-config@0.1.0...@helderberto/vite-config@0.1.1
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Fvite-config%400.1.0
