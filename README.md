@@ -17,7 +17,6 @@ Shared standards for every project I build: Node apps, React apps and React libr
 | `@helderberto/tsdown-config` | `react-library` |
 | `@helderberto/lefthook-config` | one config |
 | `@helderberto/commitlint-config` | one config |
-| `@helderberto/renovate-config` | one config, read from GitHub |
 | `@helderberto/release` | the release tool: draft, edit, cut |
 
 A reusable CI workflow and the written conventions (`AGENTS.md`) live in this repo too.

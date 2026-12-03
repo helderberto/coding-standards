@@ -12,7 +12,7 @@
 | Hooks | lefthook, commitlint with Conventional Commits |
 | Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external |
 | Releases | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer |
-| Dependencies | exact versions, pnpm catalog, Renovate |
+| Dependencies | exact versions, pnpm catalog |
 | Scripts | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps |
 
 ## Build order
@@ -24,7 +24,7 @@ Each step is test-first, and each package has tests beside its code.
 3. `tsconfig`: tests run `tsc` on fixtures that must pass or fail per profile.
 4. `eslint-config`: a table of fixture files and the rule each must trigger, as in corpore's `eslint-fixtures`.
 5. `vitest-config`, then `vite-config` and `tsdown-config`.
-6. `lefthook-config`, `commitlint-config`, `renovate-config`.
+6. `lefthook-config`, `commitlint-config`.
 7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
    - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
    - Every package sets `"publishConfig": { "access": "public" }`.
