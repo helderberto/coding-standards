@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
 ### Fixed
 
 - The README documents install, presets and setup, with an npm version badge.
@@ -18,5 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `node-app`, `react-app` and `react-library` presets, with Node and Vitest globals types, plus jest-dom matchers for React.
 - `ts-library` preset: DOM and Node types, bundler resolution, declarations.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/tsconfig@0.1.0...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/tsconfig@0.1.1...HEAD
+[0.1.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/tsconfig@0.1.0...@helderberto/tsconfig@0.1.1
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Ftsconfig%400.1.0
