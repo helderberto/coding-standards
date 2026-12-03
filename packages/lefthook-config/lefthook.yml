@@ -8,8 +8,3 @@ pre-commit:
     - name: lint
       glob: '*.{ts,tsx}'
       run: npm run lint:staged -- {staged_files}
-
-commit-msg:
-  jobs:
-    - name: commitlint
-      run: npm run lint:commit -- {1}

@@ -94,10 +94,8 @@ describe.each(['npm', 'pnpm'] as const)('extended from a %s install', (layout) =
           },
         ],
       },
-      'commit-msg': {
-        jobs: [{ name: 'commitlint', run: 'npm run lint:commit -- {1}' }],
-      },
     });
+    expect(config).not.toHaveProperty('commit-msg');
   });
 
   it('never calls pnpm or npx', () => {
