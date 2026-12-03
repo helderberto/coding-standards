@@ -27,6 +27,9 @@ const passing = [
   'react-library/vitest-globals',
   'react-app/jest-dom',
   'react-library/jest-dom',
+  'ts-library/valid',
+  'ts-library/vitest-globals',
+  'ts-library/dom',
 ] as const;
 
 const failing = [
@@ -37,6 +40,8 @@ const failing = [
   { fixture: 'react-app/unchecked-index', code: 'TS2322' },
   { fixture: 'react-library/ts-extension-import', code: 'TS5097' },
   { fixture: 'react-library/unchecked-index', code: 'TS2322' },
+  { fixture: 'ts-library/ts-extension-import', code: 'TS5097' },
+  { fixture: 'ts-library/unchecked-index', code: 'TS2322' },
 ] as const;
 
 describe('tsconfig presets', () => {
