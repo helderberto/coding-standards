@@ -8,9 +8,52 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/eslint-config"
   },
+  "exports": {
+    "./node-app": {
+      "types": "./dist/node-app.d.ts",
+      "default": "./dist/node-app.js"
+    },
+    "./react-app": {
+      "types": "./dist/react-app.d.ts",
+      "default": "./dist/react-app.js"
+    },
+    "./react-library": {
+      "types": "./dist/react-library.d.ts",
+      "default": "./dist/react-library.js"
+    }
+  },
   "files": [
     "dist"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-import-resolver-typescript": "catalog:",
+    "eslint-plugin-import-x": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "typescript-eslint": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": ">=10.0.0",
+    "typescript": ">=4.8.4 <6.1.0"
+  },
+  "devDependencies": {
+    "@types/estree": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   }
