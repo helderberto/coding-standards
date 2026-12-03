@@ -31,7 +31,8 @@
     "tsdown": "catalog:"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18",
+    "npm": ">=11"
   },
   "publishConfig": {
     "access": "public"
