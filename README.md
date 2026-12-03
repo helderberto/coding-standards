@@ -79,4 +79,4 @@ The plan and the decisions behind each choice are in [`docs/`](./docs/README.md)
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) - [Helder Berto](https://github.com/helderberto)
