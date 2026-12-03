@@ -8,9 +8,36 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/vitest-config"
   },
+  "exports": {
+    "./node-app": {
+      "types": "./dist/node-app.d.ts",
+      "default": "./dist/node-app.js"
+    }
+  },
   "files": [
     "dist"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "@vitest/coverage-v8": ">=5.0.0",
+    "vitest": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vitest/coverage-v8": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   }
