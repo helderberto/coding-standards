@@ -24,7 +24,7 @@ Each step is test-first, and each package has tests beside its code.
 1. Workspace root: pnpm workspace and catalog, `.tool-versions`, `.npmrc`, lefthook, `.editorconfig`. The repo lints itself with its own packages.
 2. `prettier-config`: a test formats a sample file.
 3. `tsconfig`: tests run `tsc` on fixtures that must pass or fail per profile.
-4. `eslint-config`: a table of fixture files and the rule each must trigger, as in corpore's `eslint-fixtures`.
+4. `eslint-config`: a table of fixture files and the rule each must trigger, each fixture a file that must or must not trigger it.
 5. `vitest-config`, then `vite-config` and `tsdown-config`.
 6. `lefthook-config`.
 7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
@@ -43,11 +43,11 @@ One project at a time, each in its own pull request:
 2. use-clipboard-api, then use-is-mounted-ref (`react-library`): tsup or Vite library mode to tsdown, semantic-release to `release`, husky to lefthook.
 3. maximus (`ts-library`): Vite library mode to tsdown, husky to lefthook.
 4. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`.
-5. corpore (`node-app` api, `react-app` web, keeps its boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, its `corpore/max-params` rule to the shared one, keeping its 375 suppressions.
+5. A full-stack app (`node-app` API, `react-app` web, keeping its own boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, and its local `max-params` rule to the shared one, keeping its existing suppressions.
 
 ## To check before building
 
 - That `@helderberto` is your npm scope: your npm username, or an npm organization you own (`npm whoami`).
 - Why use-clipboard-api's AGENTS.md blocks tsdown.
-- That the shared `max-params` rule matches corpore's: `this` doesn't count, inline callbacks are exempt.
+- That the shared `max-params` rule matches the existing local one: `this` doesn't count, inline callbacks are exempt.
 - typescript-eslint needs the TypeScript 6 API under the name `typescript`, while `tsc` runs TypeScript 7. sandwright aliases both; the ESLint package must allow for it.
