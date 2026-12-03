@@ -53,4 +53,4 @@ A project overrides only what is its own, such as corpore's import boundaries or
 
 ## Docs
 
-[docs/index.md](./docs/index.md) lists every document.
+[docs/README.md](./docs/README.md) lists every document.

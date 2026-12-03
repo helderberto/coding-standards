@@ -26,6 +26,8 @@ Each step is test-first, and each package has tests beside its code.
 5. `vitest-config`, then `vite-config` and `tsdown-config`.
 6. `lefthook-config`, `commitlint-config`, `renovate-config`.
 7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
+   - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
+   - Every package sets `"publishConfig": { "access": "public" }`.
 8. Reusable CI workflow: actions pinned to a SHA, `contents: read`, typecheck, lint, format check, test; a React version matrix for libraries.
 9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`.
 
@@ -42,6 +44,7 @@ One project at a time, each in its own pull request:
 
 ## To check before building
 
+- That `@helderberto` is your npm scope: your npm username, or an npm organization you own (`npm whoami`).
 - Why use-clipboard-api's AGENTS.md blocks tsdown.
 - That the shared `max-params` rule matches corpore's: `this` doesn't count, inline callbacks are exempt.
 - typescript-eslint needs the TypeScript 6 API under the name `typescript`, while `tsc` runs TypeScript 7. sandwright aliases both; the ESLint package must allow for it.

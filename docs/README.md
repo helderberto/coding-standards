@@ -1,8 +1,14 @@
 # Docs
 
-- [Plan](./plan.md): what gets built, in which order, and which projects move first.
+How the coding standards are planned and why each choice was made. Start with the plan, then read the decision behind any part you want to change.
+
+## Start here
+
+- [Plan](./plan.md): every settled decision in one table, the build order, the order projects move over, and what to check before building.
 
 ## Decisions
+
+Each record is short: the decision, why, and what was considered instead. To change a decision, write a new record that replaces the old one.
 
 | ADR | Decision |
 |---|---|
@@ -13,3 +19,5 @@
 | [0005](./adr/0005-own-release-tool.md) | Our own release tool: commits draft, a person edits, Keep a Changelog and SemVer decide |
 | [0006](./adr/0006-tsdown-for-libraries.md) | tsdown builds the libraries |
 | [0007](./adr/0007-vendor-neutral-conventions.md) | Written conventions ship as `AGENTS.md`, for any agent |
+
+New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
