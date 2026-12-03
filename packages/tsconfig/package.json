@@ -16,13 +16,16 @@
     "./react-library": "./react-library.json",
     "./react-library.json": "./react-library.json",
     "./ts-library": "./ts-library.json",
-    "./ts-library.json": "./ts-library.json"
+    "./ts-library.json": "./ts-library.json",
+    "./node-bundled-app": "./node-bundled-app.json",
+    "./node-bundled-app.json": "./node-bundled-app.json"
   },
   "files": [
     "node-app.json",
     "react-app.json",
     "react-library.json",
-    "ts-library.json"
+    "ts-library.json",
+    "node-bundled-app.json"
   ],
   "scripts": {
     "typecheck": "tsc"
