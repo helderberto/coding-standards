@@ -4,6 +4,7 @@ How the coding standards are planned and why each choice was made. Start with th
 
 ## Start here
 
+- [Usage](./usage.md): install the packages and add the config files, for each profile.
 - [Plan](./plan.md): every settled decision in one table, the build order, the order projects move over, and what to check before building.
 
 ## Decisions

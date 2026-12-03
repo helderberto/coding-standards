@@ -2,8 +2,7 @@
 
 Shared standards for every project I build: Node apps, React apps and React libraries. Each tool's config lives in its own package, so a project's whole setup is a few one-line files.
 
-> [!NOTE]
-> Planned, not built yet. [docs/plan.md](./docs/plan.md) lists the build order. The decisions are in [docs/adr/](./docs/adr/).
+[docs/usage.md](./docs/usage.md) sets up a project, profile by profile. The decisions are in [docs/adr/](./docs/adr/).
 
 ## Packages
 
