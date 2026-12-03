@@ -64,4 +64,12 @@ import { tsLibrary } from '@helderberto/eslint-config/ts-library';
 export default [{ ignores: ['dist/'] }, ...tsLibrary];
 ```
 
-Write the config as `eslint.config.js`: an `eslint.config.ts` needs the `jiti` package.
+Name the file `eslint.config.js` when `package.json` sets `"type": "module"`, and `eslint.config.mjs` otherwise. An `eslint.config.ts` needs the `jiti` package.
+
+## Next.js
+
+`eslint-config-next` doesn't install alongside ESLint 10 yet: its `eslint-plugin-react`, `eslint-plugin-import` and `jsx-a11y` plugins don't support it.
+
+Add `@next/eslint-plugin-next` on top of `react-app` instead. Until `jsx-a11y` supports ESLint 10, nothing lints accessibility.
+
+Route files such as `page.tsx`, `layout.tsx` and `route.ts` must default-export. Turn `import-x/no-default-export` off for those files only.

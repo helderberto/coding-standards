@@ -66,4 +66,4 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 export default mergeConfig(tsLibrary, defineConfig({}));
 ```
 
-Project settings, such as coverage thresholds, go in the second `defineConfig`.
+Project settings, such as coverage thresholds, go in the second `defineConfig`. Without `"type": "module"` in `package.json`, name the file `vitest.config.mts`.

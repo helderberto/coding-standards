@@ -43,3 +43,9 @@ Point `exports` at the output. For `react-library`:
 ```
 
 For `ts-library`, use `tsLibrary` and `"exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } }`. For more entries, such as an optional `./react`, pass `{ ...tsLibrary, entry: { index: 'src/index.ts', react: 'src/react.ts' } }`.
+
+## Moving a published library
+
+Switching an existing library's build to these presets changes what npm ships: new file names, no UMD build, no sourcemaps. Anyone importing a file directly breaks, so release the switch as a major version, on its own.
+
+Compare `npm pack --dry-run` before and after, and keep a UMD build if a `unpkg` or `browser` field points at one.

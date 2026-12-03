@@ -57,6 +57,8 @@ Last, the project picks one profile and uses that preset name in every config. S
 
 Each package's README holds the config file to add: `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `lefthook.yml`, and `vite.config.ts` or `tsdown.config.ts`.
 
+Without `"type": "module"` in `package.json`, use `.mjs` and `.mts` instead of `.js` and `.ts`.
+
 A project overrides only what is its own, such as its import boundaries or Next.js rules.
 
 Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` for `pnpm add -D`. Use npm 11 or later, which Node 24 and 26 ship.

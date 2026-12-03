@@ -30,3 +30,13 @@ The hooks call these scripts through `npm run`, which works whichever package ma
   }
 }
 ```
+
+## Moving from husky
+
+Husky sets `core.hooksPath` in each clone's git config, and `lefthook install` refuses to run while it's set, so `npm install` fails at `prepare`. Run this once in every existing clone:
+
+```sh
+git config --unset core.hooksPath
+```
+
+Fresh clones and CI aren't affected.
