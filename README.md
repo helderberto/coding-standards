@@ -31,7 +31,7 @@ Each project picks its kind once, and every package has a preset with that name:
 | `react-library` | use-clipboard-api, use-is-mounted-ref |
 
 ```ts
-// eslint.config.ts
+// eslint.config.js
 import { reactLibrary } from '@helderberto/eslint-config/react-library';
 
 export default [...reactLibrary];
