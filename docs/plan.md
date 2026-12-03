@@ -15,7 +15,7 @@
 | Dependencies  | exact versions (`save-prefix=""` in `.npmrc` for npm, `savePrefix: ''` in `pnpm-workspace.yaml` for pnpm, which ignores `.npmrc`), pnpm catalog                                                |
 | Scripts       | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps                                                                  |
 | Commands      | every tool through a `package.json` script, run with `pnpm <script>`, never `npx`                                                                                                              |
-| Node          | `.tool-versions` for asdf; CI reads the same file                                                                                                                                              |
+| Node          | `.tool-versions` for asdf; CI reads the same file; npm is the one bundled with that Node                                                                                                       |
 
 ## Build order
 
