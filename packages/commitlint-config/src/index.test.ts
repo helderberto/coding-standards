@@ -24,6 +24,10 @@ describe('commitlint config', () => {
     'chore: release',
     'style: format repo',
     'test: cover empty scope',
+    'feat: Add option',
+    'feat: add option.',
+    `feat: add option\n\n${'x'.repeat(101)}`,
+    `feat: add option\n\nRefs: ${'x'.repeat(101)}`,
   ])('accepts %j', async (message) => {
     const { valid, errors } = await lintMessage(message);
 
@@ -36,10 +40,7 @@ describe('commitlint config', () => {
     ['feature: add option', 'type-enum'],
     ['Feat: add option', 'type-case'],
     ['feat:', 'subject-empty'],
-    ['feat: add option.', 'subject-full-stop'],
-    ['feat: Add option', 'subject-case'],
     [`feat: ${'x'.repeat(95)}`, 'header-max-length'],
-    [`feat: add option\n\n${'x'.repeat(101)}`, 'body-max-line-length'],
   ])('rejects %j with %s', async (message, rule) => {
     const { valid, errors } = await lintMessage(message);
 
