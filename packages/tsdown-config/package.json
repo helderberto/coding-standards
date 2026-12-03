@@ -8,9 +8,31 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/tsdown-config"
   },
+  "exports": {
+    "./react-library": {
+      "types": "./dist/react-library.d.ts",
+      "default": "./dist/react-library.js"
+    }
+  },
   "files": [
     "dist"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "tsdown": ">=0.23.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "publint": "catalog:",
+    "react": "catalog:",
+    "tsdown": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   }
