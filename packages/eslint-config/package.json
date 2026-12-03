@@ -24,6 +24,10 @@
     "./ts-library": {
       "types": "./dist/ts-library.d.ts",
       "default": "./dist/ts-library.js"
+    },
+    "./node-bundled-app": {
+      "types": "./dist/node-bundled-app.d.ts",
+      "default": "./dist/node-bundled-app.js"
     }
   },
   "files": [
