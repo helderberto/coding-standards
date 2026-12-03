@@ -1,6 +1,6 @@
-import { defineConfig } from 'vitest/config';
+import type { ViteUserConfig } from 'vitest/config';
 
-export const base = defineConfig({
+export const base: ViteUserConfig = {
   test: {
     globals: true,
     mockReset: true,
@@ -9,4 +9,4 @@ export const base = defineConfig({
     unstubGlobals: true,
     coverage: { provider: 'v8' },
   },
-});
+};
