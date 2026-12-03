@@ -1,54 +1,82 @@
 # coding-standards
 
-Shared standards for every project I build: Node apps, React apps and React libraries. Each tool's config lives in its own package, so a project's whole setup is a few one-line files.
-
-[docs/usage.md](./docs/usage.md) sets up a project, profile by profile. The decisions are in [docs/adr/](./docs/adr/).
+Shared configs for every project I build: Node apps, React apps, React libraries and TypeScript libraries. Each tool's config is its own npm package, so a project's whole setup is a few one-line files.
 
 ## Packages
 
-| Package                        | Presets                                                |
-| ------------------------------ | ------------------------------------------------------ |
-| `@helderberto/eslint-config`   | `node-app`, `react-app`, `react-library`, `ts-library` |
-| `@helderberto/prettier-config` | one config                                             |
-| `@helderberto/tsconfig`        | `node-app`, `react-app`, `react-library`, `ts-library` |
-| `@helderberto/vitest-config`   | `node-app`, `react-app`, `react-library`, `ts-library` |
-| `@helderberto/vite-config`     | `react-app`                                            |
-| `@helderberto/tsdown-config`   | `react-library`, `ts-library`                          |
-| `@helderberto/lefthook-config` | one config                                             |
-| `@helderberto/release`         | the release tool: draft, edit, cut                     |
+| Package                                                      | Presets                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------ |
+| [`@helderberto/prettier-config`](./packages/prettier-config) | one config                                             |
+| [`@helderberto/tsconfig`](./packages/tsconfig)               | `node-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/eslint-config`](./packages/eslint-config)     | `node-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/vitest-config`](./packages/vitest-config)     | `node-app`, `react-app`, `react-library`, `ts-library` |
+| [`@helderberto/vite-config`](./packages/vite-config)         | `react-app`                                            |
+| [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                          |
+| [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                             |
+| [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                             |
 
-The written conventions live in [`agents/`](./agents/), as sections for a project's `AGENTS.md`.
+Each package's README shows its install command and config file.
 
-## One profile per project
+## Set up a project
 
-Each project picks its kind once, and every package has a preset with that name:
+Every project installs the shared packages and the tools they configure. The packages declare those tools as peer dependencies, so the project owns their versions:
 
-| Profile         | Projects                              |
-| --------------- | ------------------------------------- |
-| `node-app`      | sandwright, corpore api               |
-| `react-app`     | corpore web, helderberto.com          |
-| `react-library` | use-clipboard-api, use-is-mounted-ref |
-| `ts-library`    | maximus                               |
-
-```ts
-// eslint.config.js
-import { reactLibrary } from '@helderberto/eslint-config/react-library';
-
-export default [...reactLibrary];
+```sh
+npm install -D @helderberto/prettier-config @helderberto/tsconfig @helderberto/eslint-config \
+  @helderberto/vitest-config @helderberto/lefthook-config \
+  prettier eslint typescript vitest @vitest/coverage-v8 lefthook @types/node
 ```
 
-```json
-// tsconfig.json
-{ "extends": "@helderberto/tsconfig/react-library.json" }
-```
+Then add the scripts the hooks and CI call:
 
 ```json
 // package.json
-{ "prettier": "@helderberto/prettier-config" }
+{
+  "prettier": "@helderberto/prettier-config",
+  "scripts": {
+    "prepare": "lefthook install",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:staged": "eslint --no-warn-ignored",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:staged": "prettier --write --ignore-unknown"
+  }
+}
 ```
 
-A project overrides only what is its own, such as corpore's import boundaries or Next.js rules.
+Last, the project picks one profile and uses that preset name in every config. Some profiles add a package:
 
-## Docs
+| Profile         | For                                    | Adds            |
+| --------------- | -------------------------------------- | --------------- |
+| `node-app`      | a Node app that runs TypeScript itself | none            |
+| `react-app`     | a React app built with Vite            | `vite-config`   |
+| `react-library` | a React component or hook library      | `tsdown-config` |
+| `ts-library`    | a TypeScript library without React     | `tsdown-config` |
 
-[docs/README.md](./docs/README.md) lists every document.
+Each package's README holds the config file to add: `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `lefthook.yml`, and `vite.config.ts` or `tsdown.config.ts`.
+
+A project overrides only what is its own, such as its import boundaries or Next.js rules.
+
+Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` for `pnpm add -D`. Use npm 11 or later, which Node 24 and 26 ship.
+
+### Written conventions
+
+[`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
+
+## This repo
+
+A pnpm workspace with one package per tool in `packages/`. Node and pnpm versions come from `.tool-versions`.
+
+- `pnpm install` installs and builds every package. The repo formats, lints, typechecks and tests itself with its own packages.
+- `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm format:check` are what CI runs on every pull request.
+- New dependencies go in the `catalog` in `pnpm-workspace.yaml`, with exact versions.
+
+To release, run `pnpm release draft`, edit each package's `CHANGELOG.md`, commit and push to `main`. [`release.yml`](./.github/workflows/release.yml) cuts the versions, tags them, publishes to npm through trusted publishing and creates the GitHub releases.
+
+The plan and the decisions behind each choice are in [`docs/`](./docs/README.md).
+
+## License
+
+[MIT](./LICENSE)
