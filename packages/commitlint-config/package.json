@@ -1,0 +1,14 @@
+{
+  "name": "@helderberto/commitlint-config",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helderberto/coding-standards.git",
+    "directory": "packages/commitlint-config"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

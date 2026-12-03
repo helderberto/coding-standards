@@ -1,0 +1,14 @@
+{
+  "name": "@helderberto/vite-config",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helderberto/coding-standards.git",
+    "directory": "packages/vite-config"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
