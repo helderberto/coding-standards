@@ -1,7 +1,7 @@
 import { format } from 'prettier';
 import { describe, expect, it } from 'vitest';
 
-import { config } from './index.ts';
+import { config } from './prettier.config.ts';
 
 const formatTs = (source: string) => format(source, { ...config, parser: 'typescript' });
 

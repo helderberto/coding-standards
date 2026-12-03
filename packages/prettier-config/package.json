@@ -10,8 +10,8 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/prettier.config.d.ts",
+      "default": "./dist/prettier.config.js"
     }
   },
   "files": [
