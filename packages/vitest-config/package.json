@@ -21,6 +21,10 @@
       "types": "./dist/react-library.d.ts",
       "default": "./dist/react-library.js"
     },
+    "./ts-library": {
+      "types": "./dist/ts-library.d.ts",
+      "default": "./dist/ts-library.js"
+    },
     "./react-setup": {
       "types": "./dist/react-setup.d.ts",
       "default": "./dist/react-setup.js"
