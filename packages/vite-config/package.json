@@ -8,9 +8,31 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/vite-config"
   },
+  "exports": {
+    "./react-app": {
+      "types": "./dist/react-app.d.ts",
+      "default": "./dist/react-app.js"
+    }
+  },
   "files": [
     "dist"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": ">=8.0.0"
+  },
+  "devDependencies": {
+    "vite": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   }
