@@ -8,9 +8,34 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/tsconfig"
   },
+  "exports": {
+    "./node-app": "./node-app.json",
+    "./node-app.json": "./node-app.json",
+    "./react-app": "./react-app.json",
+    "./react-app.json": "./react-app.json",
+    "./react-library": "./react-library.json",
+    "./react-library.json": "./react-library.json"
+  },
   "files": [
-    "dist"
+    "node-app.json",
+    "react-app.json",
+    "react-library.json"
   ],
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.8.0"
+  },
+  "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@typescript/native": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   }
