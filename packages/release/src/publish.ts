@@ -34,6 +34,7 @@ async function publishPacked({ context, pkg }: { context: Context; pkg: Package 
       cmd: 'npm',
       args: context.dryRun ? [...args, '--dry-run'] : args,
       cwd: pkg.dir,
+      interactive: true,
     });
   } finally {
     await rm(destination, { recursive: true, force: true });
@@ -60,6 +61,7 @@ export async function publish(context: Context): Promise<void> {
         cmd: 'npm',
         args: dryRun ? ['publish', '--dry-run'] : ['publish'],
         cwd: pkg.dir,
+        interactive: true,
       });
     }
     log(`${pkg.name}: ${dryRun ? 'would publish' : 'published'} ${pkg.version}`);

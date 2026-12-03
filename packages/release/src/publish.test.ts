@@ -71,6 +71,20 @@ describe('publish', () => {
     ]);
   });
 
+  it('hands npm publish the terminal, so npm can ask for 2FA', async () => {
+    await writeFile(join(root, 'pnpm-lock.yaml'), '');
+    const npm = registryWith([]);
+    await publish({ root, run: npm.run, log, dryRun: false });
+    await rm(join(root, 'pnpm-lock.yaml'));
+    const pnpm = registryWith([]);
+    await publish({ root, run: pnpm.run, log, dryRun: false });
+
+    const publishes = [...npm.calls, ...pnpm.calls].filter(({ args }) => args[0] === 'publish');
+
+    expect(publishes).toHaveLength(2);
+    expect(publishes.every(({ interactive }) => interactive === true)).toBe(true);
+  });
+
   it('skips versions already on the registry and private packages', async () => {
     await writeFile(join(root, 'package.json'), JSON.stringify({ workspaces: ['packages/*'] }));
     await mkdir(join(root, 'packages/a'), { recursive: true });
