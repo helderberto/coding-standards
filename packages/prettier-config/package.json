@@ -25,6 +25,7 @@
     "prettier": ">=3.0.0"
   },
   "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
     "prettier": "catalog:"
   },
   "engines": {

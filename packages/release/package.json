@@ -25,6 +25,7 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
     "@types/node": "catalog:"
   },
   "engines": {

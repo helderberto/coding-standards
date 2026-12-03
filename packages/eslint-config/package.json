@@ -44,6 +44,7 @@
     "typescript": ">=4.8.4 <6.1.0"
   },
   "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
     "@types/estree": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",

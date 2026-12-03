@@ -28,6 +28,7 @@
     "vite": ">=8.0.0"
   },
   "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
     "vite": "catalog:"
   },
   "engines": {
