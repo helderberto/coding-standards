@@ -32,9 +32,9 @@ Each project picks its kind once, and every package has a preset with that name:
 
 ```ts
 // eslint.config.ts
-import { reactLibrary } from '@helderberto/eslint-config';
+import { reactLibrary } from '@helderberto/eslint-config/react-library';
 
-export default reactLibrary();
+export default [...reactLibrary];
 ```
 
 ```json
