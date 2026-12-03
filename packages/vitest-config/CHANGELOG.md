@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- React presets no longer crash a test file that opts into `@vitest-environment node`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
