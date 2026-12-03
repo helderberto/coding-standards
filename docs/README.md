@@ -20,5 +20,6 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0005](./adr/0005-own-release-tool.md)                   | Our own release tool: commits draft, a person edits, Keep a Changelog and SemVer decide |
 | [0006](./adr/0006-tsdown-for-libraries.md)               | tsdown builds the libraries                                                             |
 | [0007](./adr/0007-vendor-neutral-conventions.md)         | Written conventions ship as `AGENTS.md`, for any agent                                  |
+| [0008](./adr/0008-ts-library-profile.md)                 | A fourth profile, `ts-library`, for TypeScript libraries without React                  |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
