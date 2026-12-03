@@ -1,8 +1,7 @@
 import { bumpOf, bumpVersion } from './bump-version.ts';
-import { BREAKING_MARK, MISSING_UNRELEASED } from './constants.ts';
+import { BREAKING_MARK, MISSING_UNRELEASED, UNRELEASED } from './constants.ts';
 import type { Release } from './types.ts';
 
-const UNRELEASED = /## \[Unreleased\]\n([\s\S]*?)(?=\n## \[|\n\[unreleased\]:)/i;
 const UNRELEASED_LINK = /^\[(unreleased)\]: (\S+?)\/(?:commits|compare)\/\S+$/im;
 const RELEASED = /^## \[\d+\.\d+\.\d+\]/m;
 

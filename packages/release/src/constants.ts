@@ -9,7 +9,9 @@ export const SECTION_BUMPS = {
   Security: 'patch',
 } as const;
 
-export const SECTIONS = Object.keys(SECTION_BUMPS);
+export const SECTIONS = ['Added', 'Changed', 'Deprecated', 'Removed', 'Fixed', 'Security'];
+
+export const UNRELEASED = /## \[Unreleased\]\n([\s\S]*?)(?=\n## \[|\n\[unreleased\]:)/i;
 
 export const COMMIT_SECTIONS = {
   feat: 'Added',
