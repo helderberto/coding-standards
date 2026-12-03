@@ -9,7 +9,7 @@
 | TypeScript    | `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`; `node-app` adds `nodenext` and `erasableSyntaxOnly`                                                                              |
 | Alias         | `@/*`; `#/*` for Node apps that run TypeScript natively                                                                                                                                        |
 | Tests         | Vitest with globals and automatic mock, env and global resets; jsdom for React; v8 coverage                                                                                                    |
-| Hooks         | lefthook, commitlint with Conventional Commits                                                                                                                                                 |
+| Hooks         | lefthook; Conventional Commits asked for in `AGENTS.md`, not enforced by a hook                                                                                                                |
 | Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external                                                                                                                            |
 | Releases      | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer                                                                                                          |
 | Dependencies  | exact versions (`save-prefix=""` in `.npmrc` for npm, `savePrefix: ''` in `pnpm-workspace.yaml` for pnpm, which ignores `.npmrc`), pnpm catalog                                                |
@@ -21,12 +21,12 @@
 
 Each step is test-first, and each package has tests beside its code.
 
-1. Workspace root: pnpm workspace and catalog, `.tool-versions`, `.npmrc`, lefthook, commitlint, `.editorconfig`. The repo lints itself with its own packages.
+1. Workspace root: pnpm workspace and catalog, `.tool-versions`, `.npmrc`, lefthook, `.editorconfig`. The repo lints itself with its own packages.
 2. `prettier-config`: a test formats a sample file.
 3. `tsconfig`: tests run `tsc` on fixtures that must pass or fail per profile.
 4. `eslint-config`: a table of fixture files and the rule each must trigger, as in corpore's `eslint-fixtures`.
 5. `vitest-config`, then `vite-config` and `tsdown-config`.
-6. `lefthook-config`, `commitlint-config`.
+6. `lefthook-config`.
 7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
    - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
    - Every package sets `"publishConfig": { "access": "public" }`.
@@ -41,7 +41,7 @@ One project at a time, each in its own pull request:
 
 1. sandwright (`node-app`): smallest, already closest to the standard.
 2. use-clipboard-api, then use-is-mounted-ref (`react-library`): tsup or Vite library mode to tsdown, semantic-release to `release`, husky to lefthook.
-3. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`, add commitlint.
+3. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`.
 4. corpore (`node-app` api, `react-app` web, keeps its boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, its `corpore/max-params` rule to the shared one, keeping its 375 suppressions.
 
 ## To check before building
