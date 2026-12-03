@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - Prettier config: semicolons, single quotes, `printWidth: 100`.
 
-[unreleased]: https://github.com/helderberto/coding-standards/commits/main
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/prettier-config@0.1.0...HEAD
+[0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Fprettier-config%400.1.0
