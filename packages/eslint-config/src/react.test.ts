@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+
+import { reactApp } from './react-app.ts';
+import { reactLibrary } from './react-library.ts';
+import { createLinter, ruleIdsFor } from './testing/lint-fixture.ts';
+
+describe.each([
+  ['react-app', reactApp],
+  ['react-library', reactLibrary],
+] as const)('%s preset', (_name, preset) => {
+  const linter = createLinter(preset);
+
+  it.each([
+    ['a relative import with an extension', 'react/with-extension.ts', 'import-x/extensions'],
+    ['a hook called conditionally', 'react/conditional-hook.tsx', 'react-hooks/rules-of-hooks'],
+    ['a list item without a key', 'react/missing-key.tsx', '@eslint-react/no-missing-key'],
+  ])('fails lint on %s', async (_case, file, ruleId) => {
+    expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
+  });
+
+  it('reports a broken hook once, under react-hooks', async () => {
+    expect(await ruleIdsFor({ linter, file: 'react/conditional-hook.tsx' })).toEqual([
+      'react-hooks/rules-of-hooks',
+    ]);
+  });
+
+  it.each([
+    ['a component importing without an extension', 'react/counter.tsx'],
+    ['a stylesheet import with its extension', 'react/styled.ts'],
+  ])('passes lint on %s', async (_case, file) => {
+    expect(await ruleIdsFor({ linter, file })).toEqual([]);
+  });
+});

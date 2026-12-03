@@ -1,0 +1,7 @@
+{
+  "name": "node-app-fixture",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*/index.ts"
+  }
+}
