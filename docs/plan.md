@@ -12,8 +12,10 @@
 | Hooks | lefthook, commitlint with Conventional Commits |
 | Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external |
 | Releases | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer |
-| Dependencies | exact versions, pnpm catalog |
+| Dependencies | exact versions (`save-prefix=""` in `.npmrc` for npm, `savePrefix: ''` in `pnpm-workspace.yaml` for pnpm, which ignores `.npmrc`), pnpm catalog |
 | Scripts | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps |
+| Commands | every tool through a `package.json` script, run with `pnpm <script>`, never `npx` |
+| Node | `.tool-versions` for asdf; CI reads the same file |
 
 ## Build order
 
@@ -28,7 +30,7 @@ Each step is test-first, and each package has tests beside its code.
 7. `release`: start from sandwright's `scripts/release/`, add `draft` and many packages, then release this repo with it.
    - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
    - Every package sets `"publishConfig": { "access": "public" }`.
-8. Reusable CI workflow: actions pinned to a SHA, `contents: read`, typecheck, lint, format check, test; a React version matrix for libraries.
+8. Reusable CI workflow: actions pinned to a SHA, Node from `.tool-versions`, `contents: read`, typecheck, lint, format check, test; a React version matrix for libraries.
 9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`.
 
 Packages ship compiled JavaScript: Node won't strip types inside `node_modules`.
