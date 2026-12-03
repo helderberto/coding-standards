@@ -18,7 +18,14 @@ const compile = (fixture: string) => {
   return { status, errors: [...stdout.matchAll(/error (TS\d+)/g)].map((match) => match[1]) };
 };
 
-const passing = ['node-app/valid', 'react-app/valid', 'react-library/valid'] as const;
+const passing = [
+  'node-app/valid',
+  'react-app/valid',
+  'react-library/valid',
+  'node-app/vitest-globals',
+  'react-app/vitest-globals',
+  'react-library/vitest-globals',
+] as const;
 
 const failing = [
   { fixture: 'node-app/extensionless-import', code: 'TS2835' },
