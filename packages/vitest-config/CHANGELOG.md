@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - `node-app`, `react-app` and `react-library` presets: globals, mock and env resets, v8 coverage.
 - React presets run in jsdom with Testing Library cleanup, jest-dom matchers and missing browser APIs filled in.
 - `ts-library` preset, running in Node.
 
-[unreleased]: https://github.com/helderberto/coding-standards/commits/main
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/vitest-config@0.1.0...HEAD
+[0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Fvitest-config%400.1.0
