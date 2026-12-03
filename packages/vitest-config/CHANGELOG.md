@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The README covers `vitest.config.mts` for packages without `"type": "module"`.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed

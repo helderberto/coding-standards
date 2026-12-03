@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The README documents install, presets and setup, with an npm version badge.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
@@ -15,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `draft` fills `## [Unreleased]` from Conventional Commits.
 - `cut` picks the version per Keep a Changelog and SemVer, bumps, commits and tags.
 - `publish` publishes what npm doesn't have yet, through trusted publishing in CI.
+- `publish` hands npm the terminal, so npm can ask for 2FA, and `--otp <code>` passes a one-time password.
 
 [unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.0...HEAD
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Frelease%400.1.0
