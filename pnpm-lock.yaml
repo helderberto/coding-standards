@@ -404,7 +404,11 @@ importers:
         specifier: 'catalog:'
         version: 3.10.2
 
-  packages/release: {}
+  packages/release:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
 
   packages/tsconfig:
     dependencies:
