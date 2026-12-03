@@ -18,3 +18,14 @@ npm install -D @helderberto/prettier-config prettier
 ```
 
 Prettier runs on its own, as `prettier --check .`, not inside ESLint.
+
+## Published Markdown
+
+Prettier rewraps code blocks in Markdown to `printWidth`. For Markdown that is published content, such as blog posts, list its folder in `.prettierignore`, so code samples keep the width they were written at:
+
+```
+# .prettierignore
+posts/
+```
+
+Docs such as READMEs and ADRs gain from formatting, so leave them in.
