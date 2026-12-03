@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@helderberto/tsconfig": "workspace:*",
+    "@testing-library/jest-dom": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@typescript/native": "catalog:"

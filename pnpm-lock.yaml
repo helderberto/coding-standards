@@ -397,6 +397,9 @@ importers:
       '@helderberto/tsconfig':
         specifier: workspace:*
         version: 'link:'
+      '@testing-library/jest-dom':
+        specifier: 'catalog:'
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11

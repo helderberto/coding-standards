@@ -25,6 +25,8 @@ const passing = [
   'node-app/vitest-globals',
   'react-app/vitest-globals',
   'react-library/vitest-globals',
+  'react-app/jest-dom',
+  'react-library/jest-dom',
 ] as const;
 
 const failing = [
