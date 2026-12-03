@@ -285,7 +285,14 @@ importers:
 
   packages/eslint-config: {}
 
-  packages/lefthook-config: {}
+  packages/lefthook-config:
+    devDependencies:
+      lefthook:
+        specifier: 'catalog:'
+        version: 2.2.4
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0))
 
   packages/prettier-config:
     devDependencies:

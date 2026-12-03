@@ -8,9 +8,25 @@
     "url": "git+https://github.com/helderberto/coding-standards.git",
     "directory": "packages/lefthook-config"
   },
+  "exports": {
+    "./lefthook.yml": "./lefthook.yml"
+  },
   "files": [
-    "dist"
+    "lefthook.yml"
   ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "lefthook": ">=2"
+  },
+  "devDependencies": {
+    "lefthook": "catalog:",
+    "vitest": "catalog:"
+  },
   "publishConfig": {
     "access": "public"
   }

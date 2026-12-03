@@ -1,0 +1,15 @@
+# npm ships with Node, so `npm run` reaches the project's scripts whichever manager installed them.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      run: npm run format:staged -- {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{ts,tsx}'
+      run: npm run lint:staged -- {staged_files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npm run lint:commit -- {1}
