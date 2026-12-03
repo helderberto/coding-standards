@@ -10,14 +10,14 @@ How the coding standards are planned and why each choice was made. Start with th
 
 Each record is short: the decision, why, and what was considered instead. To change a decision, write a new record that replaces the old one.
 
-| ADR | Decision |
-|---|---|
-| [0001](./adr/0001-pnpm-monorepo-one-package-per-tool.md) | A pnpm monorepo with one package per tool, named `<tool>-config` |
-| [0002](./adr/0002-presets-named-by-project-profile.md) | Presets named by project profile: `node-app`, `react-app`, `react-library` |
-| [0003](./adr/0003-alias-at-slash-by-default.md) | `@/*` by default, `#/*` for Node apps that run TypeScript natively |
-| [0004](./adr/0004-formatting-linting-and-hooks.md) | Prettier on its own, ESLint without formatting rules, lefthook for hooks |
-| [0005](./adr/0005-own-release-tool.md) | Our own release tool: commits draft, a person edits, Keep a Changelog and SemVer decide |
-| [0006](./adr/0006-tsdown-for-libraries.md) | tsdown builds the libraries |
-| [0007](./adr/0007-vendor-neutral-conventions.md) | Written conventions ship as `AGENTS.md`, for any agent |
+| ADR                                                      | Decision                                                                                |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [0001](./adr/0001-pnpm-monorepo-one-package-per-tool.md) | A pnpm monorepo with one package per tool, named `<tool>-config`                        |
+| [0002](./adr/0002-presets-named-by-project-profile.md)   | Presets named by project profile: `node-app`, `react-app`, `react-library`              |
+| [0003](./adr/0003-alias-at-slash-by-default.md)          | `@/*` by default, `#/*` for Node apps that run TypeScript natively                      |
+| [0004](./adr/0004-formatting-linting-and-hooks.md)       | Prettier on its own, ESLint without formatting rules, lefthook for hooks                |
+| [0005](./adr/0005-own-release-tool.md)                   | Our own release tool: commits draft, a person edits, Keep a Changelog and SemVer decide |
+| [0006](./adr/0006-tsdown-for-libraries.md)               | tsdown builds the libraries                                                             |
+| [0007](./adr/0007-vendor-neutral-conventions.md)         | Written conventions ship as `AGENTS.md`, for any agent                                  |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.

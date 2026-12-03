@@ -7,17 +7,17 @@ Shared standards for every project I build: Node apps, React apps and React libr
 
 ## Packages
 
-| Package | Presets |
-|---|---|
-| `@helderberto/eslint-config` | `node-app`, `react-app`, `react-library` |
-| `@helderberto/prettier-config` | one config |
-| `@helderberto/tsconfig` | `node-app`, `react-app`, `react-library` |
-| `@helderberto/vitest-config` | `node-app`, `react-app`, `react-library` |
-| `@helderberto/vite-config` | `react-app` |
-| `@helderberto/tsdown-config` | `react-library` |
-| `@helderberto/lefthook-config` | one config |
-| `@helderberto/commitlint-config` | one config |
-| `@helderberto/release` | the release tool: draft, edit, cut |
+| Package                          | Presets                                  |
+| -------------------------------- | ---------------------------------------- |
+| `@helderberto/eslint-config`     | `node-app`, `react-app`, `react-library` |
+| `@helderberto/prettier-config`   | one config                               |
+| `@helderberto/tsconfig`          | `node-app`, `react-app`, `react-library` |
+| `@helderberto/vitest-config`     | `node-app`, `react-app`, `react-library` |
+| `@helderberto/vite-config`       | `react-app`                              |
+| `@helderberto/tsdown-config`     | `react-library`                          |
+| `@helderberto/lefthook-config`   | one config                               |
+| `@helderberto/commitlint-config` | one config                               |
+| `@helderberto/release`           | the release tool: draft, edit, cut       |
 
 A reusable CI workflow and the written conventions (`AGENTS.md`) live in this repo too.
 
@@ -25,10 +25,10 @@ A reusable CI workflow and the written conventions (`AGENTS.md`) live in this re
 
 Each project picks its kind once, and every package has a preset with that name:
 
-| Profile | Projects |
-|---|---|
-| `node-app` | sandwright, corpore api |
-| `react-app` | corpore web, helderberto.com |
+| Profile         | Projects                              |
+| --------------- | ------------------------------------- |
+| `node-app`      | sandwright, corpore api               |
+| `react-app`     | corpore web, helderberto.com          |
 | `react-library` | use-clipboard-api, use-is-mounted-ref |
 
 ```ts

@@ -2,20 +2,20 @@
 
 ## Settled
 
-| Topic | Decision |
-|---|---|
-| Prettier | single quotes, semicolons, `printWidth: 100` |
-| ESLint | `curly: all`, `@typescript-eslint/max-params` 2, `max-lines` 200, no `any`, no enums, named exports only, no `export *`, `prefer-const`, `no-else-return`, `no-lonely-if`, `import-x/no-cycle` |
-| TypeScript | `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`; `node-app` adds `nodenext` and `erasableSyntaxOnly` |
-| Alias | `@/*`; `#/*` for Node apps that run TypeScript natively |
-| Tests | Vitest with globals and automatic mock, env and global resets; jsdom for React; v8 coverage |
-| Hooks | lefthook, commitlint with Conventional Commits |
-| Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external |
-| Releases | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer |
-| Dependencies | exact versions (`save-prefix=""` in `.npmrc` for npm, `savePrefix: ''` in `pnpm-workspace.yaml` for pnpm, which ignores `.npmrc`), pnpm catalog |
-| Scripts | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps |
-| Commands | every tool through a `package.json` script, run with `pnpm <script>`, never `npx` |
-| Node | `.tool-versions` for asdf; CI reads the same file |
+| Topic         | Decision                                                                                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prettier      | single quotes, semicolons, `printWidth: 100`                                                                                                                                                   |
+| ESLint        | `curly: all`, `@typescript-eslint/max-params` 2, `max-lines` 200, no `any`, no enums, named exports only, no `export *`, `prefer-const`, `no-else-return`, `no-lonely-if`, `import-x/no-cycle` |
+| TypeScript    | `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`; `node-app` adds `nodenext` and `erasableSyntaxOnly`                                                                              |
+| Alias         | `@/*`; `#/*` for Node apps that run TypeScript natively                                                                                                                                        |
+| Tests         | Vitest with globals and automatic mock, env and global resets; jsdom for React; v8 coverage                                                                                                    |
+| Hooks         | lefthook, commitlint with Conventional Commits                                                                                                                                                 |
+| Library build | tsdown: ESM, CommonJS, declarations, `'use client'`, React external                                                                                                                            |
+| Releases      | `@helderberto/release`: draft from commits, edit, cut per Keep a Changelog and SemVer                                                                                                          |
+| Dependencies  | exact versions (`save-prefix=""` in `.npmrc` for npm, `savePrefix: ''` in `pnpm-workspace.yaml` for pnpm, which ignores `.npmrc`), pnpm catalog                                                |
+| Scripts       | TypeScript run by Node, tested with Vitest, in `scripts/<tool>/`; shell only for one-line `package.json` scripts and CI steps                                                                  |
+| Commands      | every tool through a `package.json` script, run with `pnpm <script>`, never `npx`                                                                                                              |
+| Node          | `.tool-versions` for asdf; CI reads the same file                                                                                                                                              |
 
 ## Build order
 
