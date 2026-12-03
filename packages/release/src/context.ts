@@ -6,4 +6,5 @@ export interface Context {
   readonly log: (line: string) => void;
   readonly dryRun: boolean;
   readonly packageName?: string;
+  readonly otp?: string;
 }

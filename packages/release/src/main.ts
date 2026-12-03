@@ -10,7 +10,7 @@ import { draft } from './draft.ts';
 import { publish } from './publish.ts';
 import type { Run } from './runner.ts';
 
-const USAGE = 'Usage: release <draft|cut|publish> [--package <name>] [--dry-run]';
+const USAGE = 'Usage: release <draft|cut|publish> [--package <name>] [--dry-run] [--otp <code>]';
 
 export interface MainOptions {
   readonly argv: readonly string[];
@@ -67,7 +67,11 @@ export async function main(options: MainOptions): Promise<number> {
     const { positionals, values } = parseArgs({
       args: [...argv],
       allowPositionals: true,
-      options: { package: { type: 'string' }, 'dry-run': { type: 'boolean', default: false } },
+      options: {
+        package: { type: 'string' },
+        'dry-run': { type: 'boolean', default: false },
+        otp: { type: 'string' },
+      },
     });
     const context: Context = {
       root,
@@ -75,6 +79,7 @@ export async function main(options: MainOptions): Promise<number> {
       log,
       dryRun: values['dry-run'],
       packageName: values.package,
+      otp: values.otp,
     };
     const known =
       positionals.length === 1 && (await dispatch({ command: positionals[0], context, options }));

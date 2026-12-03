@@ -16,6 +16,11 @@ async function isPublished({ run, pkg }: { run: Run; pkg: Package }): Promise<bo
   return found.trim() === pkg.version;
 }
 
+function publishArgs({ context, target }: { context: Context; target: string[] }): string[] {
+  const otp = context.otp === undefined ? [] : [`--otp=${context.otp}`];
+  return ['publish', ...target, ...(context.dryRun ? ['--dry-run'] : []), ...otp];
+}
+
 // pnpm pack resolves workspace: and catalog: versions; npm publish keeps trusted publishing.
 async function publishPacked({ context, pkg }: { context: Context; pkg: Package }): Promise<void> {
   const destination = await mkdtemp(join(tmpdir(), 'release-pack-'));
@@ -29,10 +34,9 @@ async function publishPacked({ context, pkg }: { context: Context; pkg: Package 
     if (tarball === undefined) {
       throw new Error(`${pkg.name}: pnpm pack wrote no tarball`);
     }
-    const args = ['publish', join(destination, tarball)];
     await context.run({
       cmd: 'npm',
-      args: context.dryRun ? [...args, '--dry-run'] : args,
+      args: publishArgs({ context, target: [join(destination, tarball)] }),
       cwd: pkg.dir,
       interactive: true,
     });
@@ -59,7 +63,7 @@ export async function publish(context: Context): Promise<void> {
     } else {
       await run({
         cmd: 'npm',
-        args: dryRun ? ['publish', '--dry-run'] : ['publish'],
+        args: publishArgs({ context, target: [] }),
         cwd: pkg.dir,
         interactive: true,
       });

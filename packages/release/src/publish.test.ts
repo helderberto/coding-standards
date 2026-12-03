@@ -85,6 +85,15 @@ describe('publish', () => {
     expect(publishes.every(({ interactive }) => interactive === true)).toBe(true);
   });
 
+  it('passes a one-time password to npm publish', async () => {
+    await writeFile(join(root, 'pnpm-lock.yaml'), '');
+    const { run, calls } = registryWith([]);
+
+    await publish({ root, run, log, dryRun: false, otp: '123456' });
+
+    expect(commands(calls).at(-1)).toBe('npm publish <tgz>/tool-1.0.0.tgz --otp=123456');
+  });
+
   it('skips versions already on the registry and private packages', async () => {
     await writeFile(join(root, 'package.json'), JSON.stringify({ workspaces: ['packages/*'] }));
     await mkdir(join(root, 'packages/a'), { recursive: true });

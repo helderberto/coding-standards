@@ -31,7 +31,9 @@ afterEach(async () => {
 describe('main', () => {
   it('prints usage for an unknown command', async () => {
     expect(await main({ argv: ['ship'], env: {}, root, run, log, date: '2026-12-03' })).toBe(1);
-    expect(logs).toEqual(['Usage: release <draft|cut|publish> [--package <name>] [--dry-run]']);
+    expect(logs).toEqual([
+      'Usage: release <draft|cut|publish> [--package <name>] [--dry-run] [--otp <code>]',
+    ]);
   });
 
   it('passes --package and --dry-run to the command', async () => {
