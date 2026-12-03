@@ -11,15 +11,22 @@ catalog:
   '@commitlint/lint': 21.3.0
   '@commitlint/load': 21.3.0
   '@commitlint/types': 21.3.0
+  '@testing-library/dom': 10.4.2
+  '@testing-library/jest-dom': 8.0.0
+  '@testing-library/react': 16.3.3
   '@types/node': 26.6.11
+  '@types/react-dom': 19.3.0
   '@types/react': 19.3.3
   # typescript-eslint needs the TypeScript 6 API under the name `typescript`. `tsc` comes from TypeScript 7.
   '@typescript/native': npm:typescript@7.0.2
   '@vitejs/plugin-react': 6.3.1
   '@vitest/coverage-v8': 5.1.2
   conventional-changelog-conventionalcommits: 10.4.1
+  jsdom: 31.0.1
   lefthook: 2.2.4
   prettier: 3.10.2
+  react: 19.3.1
+  react-dom: 19.3.1
   typescript: npm:@typescript/typescript6@6.0.2
   vite: 8.4.1
   vitest: 5.1.2
