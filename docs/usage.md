@@ -151,9 +151,45 @@ The build writes `dist/index.mjs`, `dist/index.cjs` and their declarations, each
 }
 ```
 
+## `ts-library`
+
+```sh
+npm install -D @helderberto/tsdown-config tsdown
+```
+
+```json
+// tsconfig.json
+{ "extends": "@helderberto/tsconfig/ts-library", "include": ["src", "*.ts"] }
+```
+
+```js
+// eslint.config.js
+import { tsLibrary } from '@helderberto/eslint-config/ts-library';
+
+export default [{ ignores: ['dist/'] }, ...tsLibrary];
+```
+
+```ts
+// tsdown.config.ts
+import { tsLibrary } from '@helderberto/tsdown-config/ts-library';
+import { defineConfig } from 'tsdown';
+
+export default defineConfig(tsLibrary);
+```
+
+```ts
+// vitest.config.ts
+import { tsLibrary } from '@helderberto/vitest-config/ts-library';
+import { defineConfig, mergeConfig } from 'vitest/config';
+
+export default mergeConfig(tsLibrary, defineConfig({}));
+```
+
+The build writes ESM only, `dist/index.js` and `dist/index.d.ts`. Peer dependencies stay external. For more entries, such as an optional `./react`, pass `entry: { index: 'src/index.ts', react: 'src/react.ts' }` to `defineConfig`.
+
 ## `AGENTS.md`
 
-Copy [`agents/general.md`](../agents/general.md) and the profile's file ([`node-app`](../agents/node-app.md), [`react-app`](../agents/react-app.md), [`react-library`](../agents/react-library.md)) into the project's `AGENTS.md`. They hold what the linters can't enforce. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
+Copy [`agents/general.md`](../agents/general.md) and the profile's file ([`node-app`](../agents/node-app.md), [`react-app`](../agents/react-app.md), [`react-library`](../agents/react-library.md), [`ts-library`](../agents/ts-library.md)) into the project's `AGENTS.md`. They hold what the linters can't enforce. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
 
 ## Releases
 

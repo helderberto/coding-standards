@@ -6,16 +6,16 @@ Shared standards for every project I build: Node apps, React apps and React libr
 
 ## Packages
 
-| Package                        | Presets                                  |
-| ------------------------------ | ---------------------------------------- |
-| `@helderberto/eslint-config`   | `node-app`, `react-app`, `react-library` |
-| `@helderberto/prettier-config` | one config                               |
-| `@helderberto/tsconfig`        | `node-app`, `react-app`, `react-library` |
-| `@helderberto/vitest-config`   | `node-app`, `react-app`, `react-library` |
-| `@helderberto/vite-config`     | `react-app`                              |
-| `@helderberto/tsdown-config`   | `react-library`                          |
-| `@helderberto/lefthook-config` | one config                               |
-| `@helderberto/release`         | the release tool: draft, edit, cut       |
+| Package                        | Presets                                                |
+| ------------------------------ | ------------------------------------------------------ |
+| `@helderberto/eslint-config`   | `node-app`, `react-app`, `react-library`, `ts-library` |
+| `@helderberto/prettier-config` | one config                                             |
+| `@helderberto/tsconfig`        | `node-app`, `react-app`, `react-library`, `ts-library` |
+| `@helderberto/vitest-config`   | `node-app`, `react-app`, `react-library`, `ts-library` |
+| `@helderberto/vite-config`     | `react-app`                                            |
+| `@helderberto/tsdown-config`   | `react-library`, `ts-library`                          |
+| `@helderberto/lefthook-config` | one config                                             |
+| `@helderberto/release`         | the release tool: draft, edit, cut                     |
 
 The written conventions live in [`agents/`](./agents/), as sections for a project's `AGENTS.md`.
 
@@ -28,6 +28,7 @@ Each project picks its kind once, and every package has a preset with that name:
 | `node-app`      | sandwright, corpore api               |
 | `react-app`     | corpore web, helderberto.com          |
 | `react-library` | use-clipboard-api, use-is-mounted-ref |
+| `ts-library`    | maximus                               |
 
 ```ts
 // eslint.config.js

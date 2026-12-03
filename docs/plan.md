@@ -31,7 +31,7 @@ Each step is test-first, and each package has tests beside its code.
    - Publish through npm trusted publishing (OIDC), with no `NPM_TOKEN`. Each new package: publish once by hand (`npm publish --access public`, with 2FA), then add `helderberto/coding-standards` and `release.yml` as its trusted publisher on npmjs.com.
    - Every package sets `"publishConfig": { "access": "public" }`.
 8. CI for this repo only, kept cheap: one job, actions pinned to a SHA, Node from `.tool-versions`, `contents: read`, typecheck, lint, format check, test. `release.yml` cuts, tags, publishes through trusted publishing and creates GitHub releases. Projects keep their own CI.
-9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`.
+9. `AGENTS.md` sections: general, `node-app`, `react-app`, `react-library`, `ts-library`.
 
 Packages ship compiled JavaScript: Node won't strip types inside `node_modules`.
 
@@ -41,8 +41,9 @@ One project at a time, each in its own pull request:
 
 1. sandwright (`node-app`): smallest, already closest to the standard.
 2. use-clipboard-api, then use-is-mounted-ref (`react-library`): tsup or Vite library mode to tsdown, semantic-release to `release`, husky to lefthook.
-3. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`.
-4. corpore (`node-app` api, `react-app` web, keeps its boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, its `corpore/max-params` rule to the shared one, keeping its 375 suppressions.
+3. maximus (`ts-library`): Vite library mode to tsdown, husky to lefthook.
+4. helderberto.com (`react-app`, keeps its Next.js rules): fix its lint-staged `prettier --write .`.
+5. corpore (`node-app` api, `react-app` web, keeps its boundaries, formatjs, TanStack and Tailwind rules): `semi: false` to `true`, its `corpore/max-params` rule to the shared one, keeping its 375 suppressions.
 
 ## To check before building
 
