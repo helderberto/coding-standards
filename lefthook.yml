@@ -1,5 +1,2 @@
-pre-commit:
-  jobs:
-    - name: format
-      run: pnpm format:staged {staged_files}
-      stage_fixed: true
+extends:
+  - node_modules/@helderberto/lefthook-config/lefthook.yml
