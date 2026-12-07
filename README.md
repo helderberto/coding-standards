@@ -4,16 +4,16 @@ Shared configs for every project I build: Node apps, React apps, React libraries
 
 ## Packages
 
-| Package                                                      | Presets                                                                    |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| [`@helderberto/prettier-config`](./packages/prettier-config) | one config                                                                 |
-| [`@helderberto/tsconfig`](./packages/tsconfig)               | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/eslint-config`](./packages/eslint-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/vitest-config`](./packages/vitest-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` |
-| [`@helderberto/vite-config`](./packages/vite-config)         | `react-app`                                                                |
-| [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                                              |
-| [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                                                 |
-| [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                                                 |
+| Package                                                      | Presets                                                                    | Downloads                                                                                                                              |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@helderberto/prettier-config`](./packages/prettier-config) | one config                                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/prettier-config)](https://www.npmjs.com/package/@helderberto/prettier-config) |
+| [`@helderberto/tsconfig`](./packages/tsconfig)               | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` | [![downloads](https://img.shields.io/npm/dm/@helderberto/tsconfig)](https://www.npmjs.com/package/@helderberto/tsconfig)               |
+| [`@helderberto/eslint-config`](./packages/eslint-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` | [![downloads](https://img.shields.io/npm/dm/@helderberto/eslint-config)](https://www.npmjs.com/package/@helderberto/eslint-config)     |
+| [`@helderberto/vitest-config`](./packages/vitest-config)     | `node-app`, `node-bundled-app`, `react-app`, `react-library`, `ts-library` | [![downloads](https://img.shields.io/npm/dm/@helderberto/vitest-config)](https://www.npmjs.com/package/@helderberto/vitest-config)     |
+| [`@helderberto/vite-config`](./packages/vite-config)         | `react-app`                                                                | [![downloads](https://img.shields.io/npm/dm/@helderberto/vite-config)](https://www.npmjs.com/package/@helderberto/vite-config)         |
+| [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                                              | [![downloads](https://img.shields.io/npm/dm/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config)     |
+| [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config) |
+| [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release)                 |
 
 Each package's README shows its install command and config file.
 
