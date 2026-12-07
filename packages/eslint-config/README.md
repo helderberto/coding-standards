@@ -14,12 +14,12 @@ Every preset turns on:
 
 Prettier's config comes last, so ESLint reports no formatting.
 
-| Preset                       | Relative imports | Adds                                                     |
-| ---------------------------- | ---------------- | -------------------------------------------------------- |
-| `node-app`                   | end in `.ts`     | Node globals                                             |
-| `node-bundled-app`           | no extension     | Node globals                                             |
-| `react-app`, `react-library` | no extension     | browser globals, `@eslint-react` and `react-hooks` rules |
-| `ts-library`                 | no extension     | browser and Node globals                                 |
+| Preset                       | Relative imports | Adds                                                                                     |
+| ---------------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
+| `node-app`                   | end in `.ts`     | Node globals                                                                             |
+| `node-bundled-app`           | no extension     | Node globals                                                                             |
+| `react-app`, `react-library` | no extension     | browser globals, `@eslint-react` and `react-hooks` rules, Testing Library rules in tests |
+| `ts-library`                 | no extension     | browser and Node globals                                                                 |
 
 ## Install
 

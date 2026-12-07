@@ -44,6 +44,7 @@
     "eslint-import-resolver-typescript": "catalog:",
     "eslint-plugin-import-x": "catalog:",
     "eslint-plugin-react-hooks": "catalog:",
+    "eslint-plugin-testing-library": "catalog:",
     "globals": "catalog:",
     "typescript-eslint": "catalog:"
   },

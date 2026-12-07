@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 import { maxParams } from './max-params.ts';
 import { NO_ENUMS, NO_EXPORT_ALL, NO_LET, NO_PARENT_IMPORTS, NO_PUSH } from './syntax.ts';
 
-const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
+export const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
 // Tools such as ESLint, Vite and Vitest read a config file's default export.
 const CONFIG_FILES = ['**/*.config.*'];
 const MODULE_EXTENSIONS = ['.ts', '.tsx', '.cts', '.mts', '.js', '.jsx', '.cjs', '.mjs'];

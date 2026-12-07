@@ -1,9 +1,10 @@
 import eslintReact from '@eslint-react/eslint-plugin';
 import { defineConfig } from 'eslint/config';
 import reactHooks from 'eslint-plugin-react-hooks';
+import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
 
-import { base, BUNDLED_EXTENSIONS } from './base.ts';
+import { base, BUNDLED_EXTENSIONS, TEST_FILES } from './base.ts';
 
 const hooks = reactHooks.configs.flat.recommended;
 const eslintReactRules = eslintReact.rules ?? {};
@@ -22,4 +23,5 @@ export const react = defineConfig(
   eslintReact.configs['recommended-typescript'],
   hooks,
   { rules: Object.fromEntries(duplicateHookRules) },
+  { files: TEST_FILES, ...testingLibrary.configs['flat/react'] },
 );

@@ -14,6 +14,11 @@ describe.each([
     ['a relative import with an extension', 'react/with-extension.ts', 'import-x/extensions'],
     ['a hook called conditionally', 'react/conditional-hook.tsx', 'react-hooks/rules-of-hooks'],
     ['a list item without a key', 'react/missing-key.tsx', '@eslint-react/no-missing-key'],
+    [
+      'a test querying the DOM through container',
+      'react/container-query.test.tsx',
+      'testing-library/no-container',
+    ],
   ])('fails lint on %s', async (_case, file, ruleId) => {
     expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
   });
@@ -27,6 +32,7 @@ describe.each([
   it.each([
     ['a component importing without an extension', 'react/counter.tsx'],
     ['a stylesheet import with its extension', 'react/styled.ts'],
+    ['a test querying by role through screen', 'react/role-query.test.tsx'],
   ])('passes lint on %s', async (_case, file) => {
     expect(await ruleIdsFor({ linter, file })).toEqual([]);
   });
