@@ -6,6 +6,9 @@ import globals from 'globals';
 
 import { base, BUNDLED_EXTENSIONS, TEST_FILES } from './base.ts';
 
+// Playwright and Cypress specs query through `page` or `cy`, not Testing Library.
+const E2E_FILES = ['**/e2e/**', '**/playwright/**', '**/cypress/**'];
+
 const hooks = reactHooks.configs.flat.recommended;
 const eslintReactRules = eslintReact.rules ?? {};
 
@@ -23,5 +26,5 @@ export const react = defineConfig(
   eslintReact.configs['recommended-typescript'],
   hooks,
   { rules: Object.fromEntries(duplicateHookRules) },
-  { files: TEST_FILES, ...testingLibrary.configs['flat/react'] },
+  { files: TEST_FILES, ignores: E2E_FILES, ...testingLibrary.configs['flat/react'] },
 );

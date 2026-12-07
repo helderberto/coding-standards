@@ -33,6 +33,7 @@ describe.each([
     ['a component importing without an extension', 'react/counter.tsx'],
     ['a stylesheet import with its extension', 'react/styled.ts'],
     ['a test querying by role through screen', 'react/role-query.test.tsx'],
+    ['a Playwright spec querying through page', 'react/e2e/home.spec.ts'],
   ])('passes lint on %s', async (_case, file) => {
     expect(await ruleIdsFor({ linter, file })).toEqual([]);
   });
