@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Testing Library rules skip `e2e`, `playwright` and `cypress` folders, whose specs query through `page` or `cy`.
+
 ## [0.3.0] - 2026-12-07
 
 ### Added
