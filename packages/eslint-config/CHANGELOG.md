@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `react-app` and `react-library` lint test files with `eslint-plugin-testing-library`'s React rules. A project that adds the plugin itself must drop it.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
