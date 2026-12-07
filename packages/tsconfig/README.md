@@ -1,6 +1,6 @@
 # @helderberto/tsconfig
 
-[![npm](https://img.shields.io/npm/v/@helderberto/tsconfig)](https://www.npmjs.com/package/@helderberto/tsconfig)
+[![npm](https://img.shields.io/npm/v/@helderberto/tsconfig)](https://www.npmjs.com/package/@helderberto/tsconfig) [![downloads](https://img.shields.io/npm/dm/@helderberto/tsconfig)](https://www.npmjs.com/package/@helderberto/tsconfig)
 
 TypeScript presets for the `node-app`, `node-bundled-app`, `react-app`, `react-library` and `ts-library` profiles.
 

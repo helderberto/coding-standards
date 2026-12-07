@@ -1,6 +1,6 @@
 # @helderberto/vitest-config
 
-[![npm](https://img.shields.io/npm/v/@helderberto/vitest-config)](https://www.npmjs.com/package/@helderberto/vitest-config)
+[![npm](https://img.shields.io/npm/v/@helderberto/vitest-config)](https://www.npmjs.com/package/@helderberto/vitest-config) [![downloads](https://img.shields.io/npm/dm/@helderberto/vitest-config)](https://www.npmjs.com/package/@helderberto/vitest-config)
 
 Vitest presets for the `node-app`, `node-bundled-app`, `react-app`, `react-library` and `ts-library` profiles.
 

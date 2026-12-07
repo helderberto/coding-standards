@@ -1,6 +1,6 @@
 # @helderberto/prettier-config
 
-[![npm](https://img.shields.io/npm/v/@helderberto/prettier-config)](https://www.npmjs.com/package/@helderberto/prettier-config)
+[![npm](https://img.shields.io/npm/v/@helderberto/prettier-config)](https://www.npmjs.com/package/@helderberto/prettier-config) [![downloads](https://img.shields.io/npm/dm/@helderberto/prettier-config)](https://www.npmjs.com/package/@helderberto/prettier-config)
 
 Prettier config: semicolons, single quotes, `printWidth: 100`. Everything else is Prettier's default.
 

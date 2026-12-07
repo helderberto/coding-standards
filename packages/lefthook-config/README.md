@@ -1,6 +1,6 @@
 # @helderberto/lefthook-config
 
-[![npm](https://img.shields.io/npm/v/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config)
+[![npm](https://img.shields.io/npm/v/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config) [![downloads](https://img.shields.io/npm/dm/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config)
 
 Pre-commit hooks for npm and pnpm projects: Prettier formats staged files, and ESLint lints staged TypeScript. Nothing checks commit messages.
 

@@ -1,6 +1,6 @@
 # @helderberto/release
 
-[![npm](https://img.shields.io/npm/v/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release)
+[![npm](https://img.shields.io/npm/v/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release) [![downloads](https://img.shields.io/npm/dm/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release)
 
 Release CLI for npm and pnpm projects, single-package or monorepo: draft the changelog from commits, edit it, then cut and publish.
 

@@ -1,6 +1,6 @@
 # @helderberto/tsdown-config
 
-[![npm](https://img.shields.io/npm/v/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config)
+[![npm](https://img.shields.io/npm/v/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config) [![downloads](https://img.shields.io/npm/dm/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config)
 
 tsdown presets for libraries.
 
