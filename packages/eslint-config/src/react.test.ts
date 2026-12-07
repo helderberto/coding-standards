@@ -19,6 +19,9 @@ describe.each([
       'react/container-query.test.tsx',
       'testing-library/no-container',
     ],
+    ['a Playwright spec sleeping', 'react/e2e/sleep.spec.ts', 'playwright/no-wait-for-timeout'],
+    ['an image without alt text', 'react/image.tsx', 'jsx-a11y-x/alt-text'],
+    ['a test waiting through vi.waitFor', 'react/vi-wait-for.test.tsx', 'no-restricted-properties'],
   ])('fails lint on %s', async (_case, file, ruleId) => {
     expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
   });

@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import type { Linter } from 'eslint';
+import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier/flat';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { importX } from 'eslint-plugin-import-x';
@@ -10,6 +11,8 @@ import { maxParams } from './max-params.ts';
 import { NO_ENUMS, NO_EXPORT_ALL, NO_LET, NO_PARENT_IMPORTS, NO_PUSH } from './syntax.ts';
 
 export const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
+// Playwright and Cypress specs query through `page` or `cy`, and run outside Vitest.
+export const E2E_FILES = ['**/e2e/**', '**/playwright/**', '**/cypress/**'];
 // Tools such as ESLint, Vite and Vitest read a config file's default export.
 const CONFIG_FILES = ['**/*.config.*'];
 const MODULE_EXTENSIONS = ['.ts', '.tsx', '.cts', '.mts', '.js', '.jsx', '.cjs', '.mjs'];
@@ -61,6 +64,7 @@ export const base = ({ extensions, globals }: BaseOptions) =>
       files: TEST_FILES,
       rules: { 'no-restricted-syntax': ['error', NO_ENUMS, NO_EXPORT_ALL, NO_PARENT_IMPORTS] },
     },
+    { files: TEST_FILES, ignores: E2E_FILES, ...vitest.configs.recommended },
     { files: CONFIG_FILES, rules: { 'import-x/no-default-export': 'off' } },
     prettier,
     // eslint-config-prettier turns curly off, though 'all' never conflicts with Prettier.

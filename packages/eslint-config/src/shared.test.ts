@@ -36,6 +36,7 @@ describe.each(PRESETS)('%s preset', (_name, preset) => {
     ['a function taking three parameters', 'shared/many-params.ts', 'helderberto/max-params'],
     ['an arrow taking three parameters', 'shared/many-params-arrow.ts', 'helderberto/max-params'],
     ['a method taking three parameters', 'shared/many-params-method.ts', 'helderberto/max-params'],
+    ['a focused test', 'shared/focused.test.ts', 'vitest/no-focused-tests'],
   ])('fails lint on %s', async (_case, file, ruleId) => {
     expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
   });
@@ -45,6 +46,7 @@ describe.each(PRESETS)('%s preset', (_name, preset) => {
     ['a callback, a `this` parameter and an options object', 'shared/library-callback.ts'],
     ['a default export in a config file', 'shared/tool.config.ts'],
     ['a let and a push in a test', 'shared/accumulate.test.ts'],
+    ['a Playwright spec', 'shared/e2e/flow.spec.ts'],
   ])('passes lint on %s', async (_case, file) => {
     expect(await ruleIdsFor({ linter, file })).toEqual([]);
   });

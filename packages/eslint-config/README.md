@@ -11,15 +11,16 @@ Every preset turns on:
 - files under 200 lines
 - named exports only, except in config files
 - no enums, `export *`, `../` imports, `let` or `.push`; tests may use `let` and `.push`
+- `@vitest/eslint-plugin`'s recommended rules in tests, outside `e2e`, `playwright` and `cypress` folders
 
 Prettier's config comes last, so ESLint reports no formatting.
 
-| Preset                       | Relative imports | Adds                                                                                     |
-| ---------------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
-| `node-app`                   | end in `.ts`     | Node globals                                                                             |
-| `node-bundled-app`           | no extension     | Node globals                                                                             |
-| `react-app`, `react-library` | no extension     | browser globals, `@eslint-react` and `react-hooks` rules, Testing Library rules in tests |
-| `ts-library`                 | no extension     | browser and Node globals                                                                 |
+| Preset                       | Relative imports | Adds                                                                                                                                                                           |
+| ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `node-app`                   | end in `.ts`     | Node globals                                                                                                                                                                   |
+| `node-bundled-app`           | no extension     | Node globals                                                                                                                                                                   |
+| `react-app`, `react-library` | no extension     | browser globals, `@eslint-react`, `react-hooks` and `jsx-a11y-x` rules; Testing Library rules and no `vi.waitFor` in tests; Playwright rules in `e2e` and `playwright` folders |
+| `ts-library`                 | no extension     | browser and Node globals                                                                                                                                                       |
 
 ## Install
 

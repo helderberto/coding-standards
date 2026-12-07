@@ -1,13 +1,19 @@
 import eslintReact from '@eslint-react/eslint-plugin';
 import { defineConfig } from 'eslint/config';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+import playwright from 'eslint-plugin-playwright';
 import reactHooks from 'eslint-plugin-react-hooks';
 import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
 
-import { base, BUNDLED_EXTENSIONS, TEST_FILES } from './base.ts';
+import { base, BUNDLED_EXTENSIONS, E2E_FILES, TEST_FILES } from './base.ts';
 
-// Playwright and Cypress specs query through `page` or `cy`, not Testing Library.
-const E2E_FILES = ['**/e2e/**', '**/playwright/**', '**/cypress/**'];
+// Testing Library's waitFor waits up to 4s by default, vi.waitFor only 1s, which a busy machine misses.
+const NO_VI_WAIT_FOR = {
+  object: 'vi',
+  property: 'waitFor',
+  message: "Use Testing Library's waitFor, which waits up to 4s; vi.waitFor waits only 1s.",
+} as const;
 
 const hooks = reactHooks.configs.flat.recommended;
 const eslintReactRules = eslintReact.rules ?? {};
@@ -26,5 +32,12 @@ export const react = defineConfig(
   eslintReact.configs['recommended-typescript'],
   hooks,
   { rules: Object.fromEntries(duplicateHookRules) },
+  jsxA11y.configs.recommended,
   { files: TEST_FILES, ignores: E2E_FILES, ...testingLibrary.configs['flat/react'] },
+  {
+    files: TEST_FILES,
+    ignores: E2E_FILES,
+    rules: { 'no-restricted-properties': ['error', NO_VI_WAIT_FOR] },
+  },
+  { files: E2E_FILES, ...playwright.configs['flat/recommended'] },
 );
