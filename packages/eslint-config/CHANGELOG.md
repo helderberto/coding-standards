@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Every preset lints tests with `@vitest/eslint-plugin`'s recommended rules.
+- `react-app` and `react-library` add `jsx-a11y-x` rules, Playwright rules in `e2e` and `playwright` folders, and ban `vi.waitFor` in tests. A project that adds these plugins itself must drop them.
+
 ## [0.3.1] - 2026-12-07
 
 ### Fixed
