@@ -1,6 +1,8 @@
 # coding-standards
 
-Shared configs for every project I build: Node apps, React apps, React libraries and TypeScript libraries. Each tool's config is its own npm package, so a project's whole setup is a few one-line files.
+Shared configs for every project I build: Node apps, React apps, React libraries and TypeScript libraries, plus Go CLIs and services. Each tool's config is its own npm package, so a project's whole setup is a few one-line files. Go projects get theirs from the [`go/`](./go/) module.
+
+Which language fits which kind of project, and why, is in [ADR 0017](./docs/adr/0017-language-per-project-type.md).
 
 ## Packages
 

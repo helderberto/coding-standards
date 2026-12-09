@@ -29,5 +29,6 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0014](./adr/0014-go-fakes-then-mockery.md)                 | Hand-written fakes, and mockery when a fake gets heavy                                  |
 | [0015](./adr/0015-go-sync-tool.md)                          | A Go module ships the config files; `go tool standards sync` writes them                |
 | [0016](./adr/0016-go-skips-param-and-file-limits.md)        | Go code has no limits on parameter count or file length                                 |
+| [0017](./adr/0017-language-per-project-type.md)             | TypeScript by default, Go for binaries                                                  |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
