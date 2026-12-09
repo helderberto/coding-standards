@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `go tool release` drafts the changelog from Conventional Commits (`draft`), cuts a release (`cut`: next version, changelog, commit, tag, `GITHUB_OUTPUT`) and prints a version's notes (`notes`). Every command takes `--dry-run`.
+
 ## [0.1.1] - 2026-12-09
 
 ### Fixed
