@@ -72,19 +72,14 @@ Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` fo
 
 ## Set up a Go project
 
-Go projects get their config from the [`go/`](./go/) module: gofumpt and goimports format, golangci-lint lints, and tests use `testing` with testify. Pin golangci-lint in `.tool-versions`, then:
+Go projects get their config from the [`go/`](./go/) module, not from npm: gofumpt and goimports format, golangci-lint lints, tests use `testing` with testify, and lefthook runs the hooks.
 
 ```sh
 go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest
-go get -tool github.com/evilmartians/lefthook/v2@latest
-go get -tool github.com/vektra/mockery/v3@latest # only when a project generates mocks
 go tool standards sync
-go tool lefthook install
 ```
 
-`sync` writes `.golangci.yml` and `lefthook.yml`, replacing what is there. Run it again after upgrading the module. Add [`agents/go.md`](./agents/go.md) to the project's `AGENTS.md`.
-
-Every check is a plain command: `golangci-lint fmt`, `golangci-lint run` and `go test -race ./...`.
+[`go/README.md`](./go/README.md) covers installing the tools, using the checks, upgrading, extending the rules and releasing.
 
 ## This repo
 
@@ -95,6 +90,8 @@ A pnpm workspace with one package per tool in `packages/`. Node and pnpm version
 - New dependencies go in the `catalog` in `pnpm-workspace.yaml`, with exact versions.
 
 To release, run `pnpm release draft`, edit each package's `CHANGELOG.md`, commit and push to `main`. [`release.yml`](./.github/workflows/release.yml) cuts the versions, tags them, publishes to npm through trusted publishing and creates the GitHub releases.
+
+The Go module in `go/` isn't part of that: release it by pushing a `go/vX.Y.Z` tag, as [`go/README.md`](./go/README.md#release) shows.
 
 The plan and the decisions behind each choice are in [`docs/`](./docs/README.md).
 
