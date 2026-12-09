@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Lint and format skip `node_modules`, where JavaScript dependencies can ship `.go` files.
+
+### Removed
+
+- The exhaustive linter: it flags intentional partial switches, such as Bubble Tea key handlers.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
