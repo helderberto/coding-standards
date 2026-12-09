@@ -98,14 +98,25 @@ A changed decision gets a new record in [`docs/adr/`](../docs/adr/).
 
 ## Release
 
-After the change is merged to `main`, tag it:
+Every change adds an entry under `[Unreleased]` in [`CHANGELOG.md`](./CHANGELOG.md), in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format, like the npm packages. To release, on `main`:
+
+1. Rename `[Unreleased]` to the new version and date, add an empty `[Unreleased]` above it, and update the links at the bottom.
+2. Commit it as `chore(release): go@0.1.0` and push.
+3. Tag the commit and create the GitHub release from the changelog section:
 
 ```sh
 git tag go/v0.1.0
 git push origin go/v0.1.0
+gh release create go/v0.1.0 --title go/v0.1.0 --notes "<the version's changelog section>" --verify-tag
 ```
 
-The `go/` prefix ties the tag to this folder's module. Use SemVer: a minor version for a new linter or file, a patch for a fix. The release tool and `release.yml` only publish npm packages, so they don't touch Go.
+The `go/` prefix ties the tag to this folder's module. The release tool and `release.yml` only publish npm packages, so they don't touch Go.
+
+Versions follow [SemVer](https://semver.org/), the way Go modules read it:
+
+- **Patch:** a fix that reports nothing new.
+- **Minor:** a new linter, rule or file. While on `v0`, a change that reports new findings is a minor, as with the npm configs.
+- **Major:** Go treats `v2` and up as a new module, so the path changes to `.../go/v2` and every project updates its imports. Stay on `v0` until the rules settle, then go to `v1` and avoid `v2`.
 
 ## Develop
 
