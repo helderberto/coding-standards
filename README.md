@@ -68,6 +68,22 @@ Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` fo
 
 [`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
 
+## Set up a Go project
+
+Go projects get their config from the [`go/`](./go/) module: gofumpt and goimports format, golangci-lint lints, and tests use `testing` with testify. Pin golangci-lint in `.tool-versions`, then:
+
+```sh
+go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest
+go get -tool github.com/evilmartians/lefthook/v2@latest
+go get -tool github.com/vektra/mockery/v3@latest # only when a project generates mocks
+go tool standards sync
+go tool lefthook install
+```
+
+`sync` writes `.golangci.yml` and `lefthook.yml`, replacing what is there. Run it again after upgrading the module. Add [`agents/go.md`](./agents/go.md) to the project's `AGENTS.md`.
+
+Every check is a plain command: `golangci-lint fmt`, `golangci-lint run` and `go test -race ./...`.
+
 ## This repo
 
 A pnpm workspace with one package per tool in `packages/`. Node and pnpm versions come from `.tool-versions`.

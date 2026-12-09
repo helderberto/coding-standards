@@ -8,6 +8,7 @@ Shared config packages, one per tool, in `packages/<tool>`. See `docs/plan.md` a
 - New dependencies go in the `catalog` in `pnpm-workspace.yaml`, referenced as `catalog:`.
 - Every package must work the same installed by npm or pnpm: tools are peer dependencies, and configs import plugins as modules, never by name in a string.
 - Packages use relative imports ending in `.ts`, compiled to `dist`.
+- `go/` is a Go module, not a pnpm package: it embeds the Go config files in `go/files/` and follows `agents/go.md`. Inside it, run `golangci-lint run --config files/.golangci.yml` and `go test -race ./...`. Release it by pushing a `go/vX.Y.Z` tag.
 
 ## Conventions
 

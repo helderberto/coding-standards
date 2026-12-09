@@ -24,5 +24,10 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0009](./adr/0009-node-bundled-app-profile.md)              | A fifth profile, `node-bundled-app`, for Node apps a bundler builds                     |
 | [0010](./adr/0010-testing-library-lint-rules.md)            | Testing Library rules lint React tests                                                  |
 | [0011](./adr/0011-vitest-playwright-and-a11y-lint-rules.md) | Vitest, Playwright and a11y rules move into the presets                                 |
+| [0012](./adr/0012-go-formatting-and-linting.md)             | gofumpt and goimports format Go, golangci-lint v2 lints it                              |
+| [0013](./adr/0013-go-tests-with-testify.md)                 | Go tests use the `testing` package with testify                                         |
+| [0014](./adr/0014-go-fakes-then-mockery.md)                 | Hand-written fakes, and mockery when a fake gets heavy                                  |
+| [0015](./adr/0015-go-sync-tool.md)                          | A Go module ships the config files; `go tool standards sync` writes them                |
+| [0016](./adr/0016-go-skips-param-and-file-limits.md)        | Go code has no limits on parameter count or file length                                 |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
