@@ -128,11 +128,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Cut
@@ -147,7 +147,7 @@ jobs:
       - name: Notes
         if: steps.cut.outputs.released == 'true'
         run: go tool release notes "${{ steps.cut.outputs.tag }}" > "$RUNNER_TEMP/notes.md"
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         if: steps.cut.outputs.released == 'true'
         with:
           args: release --clean --release-notes=${{ runner.temp }}/notes.md
@@ -156,6 +156,8 @@ jobs:
 ```
 
 The deploy-key push of the release commit starts this workflow again. That second run needs no skip condition: `cut` already emptied `[Unreleased]`, so it prints nothing, reports `released=false` and every later step is skipped. The tag push doesn't start it, since the trigger is `branches: [main]`. Don't add `[skip ci]` to rely on instead: it would also skip the CI that the ruleset may require on that commit.
+
+If your workflows use `concurrency` with `cancel-in-progress`, limit cancelling to pull requests (`cancel-in-progress: ${{ github.event_name == 'pull_request' }}`). Otherwise the run started by the release commit cancels the one still publishing.
 
 ## Release this module
 
