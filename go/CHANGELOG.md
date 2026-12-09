@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
 - `go tool release` drafts the changelog from Conventional Commits (`draft`), cuts a release (`cut`: next version, changelog, commit, tag, `GITHUB_OUTPUT`) and prints a version's notes (`notes`). Every command takes `--dry-run`.
@@ -29,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - golangci-lint v2 config: gofumpt and goimports format; the standard linters plus bodyclose, errorlint, exhaustive, gocritic, gosec, misspell, modernize, nilerr, noctx, nolintlint, perfsprint, revive, testifylint, thelper, tparallel, unconvert, unparam and usestdlibvars lint.
 - Pre-commit hooks: golangci-lint formats staged Go files, then lints.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/go/v0.1.1...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/go/v0.2.0...HEAD
+[0.2.0]: https://github.com/helderberto/coding-standards/compare/go/v0.1.1...go/v0.2.0
 [0.1.1]: https://github.com/helderberto/coding-standards/compare/go/v0.1.0...go/v0.1.1
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/go%2Fv0.1.0
