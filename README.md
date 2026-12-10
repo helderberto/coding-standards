@@ -70,6 +70,8 @@ Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` fo
 
 [`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
 
+[`.github/`](./.github/) holds the pull request and issue templates every project copies: [`pull_request_template.md`](./.github/pull_request_template.md) and [`ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/) (bug report, feature request). A bug report and a pull request both require screenshots or other evidence. In `ISSUE_TEMPLATE/config.yml`, point the security link at the project's own repository.
+
 ## Set up a Go project
 
 Go projects get their config from the [`go/`](./go/) module, not from npm: gofumpt and goimports format, golangci-lint lints, tests use `testing` with testify, and lefthook runs the hooks.
