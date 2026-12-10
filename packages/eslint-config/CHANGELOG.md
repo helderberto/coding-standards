@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
 ### Added
 
 - `react-app` and `react-library` add `helderberto/no-render-helpers`: no function, method or class field named `renderX` outside tests. Extract a component; pass a library render prop inline.
@@ -51,7 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helderberto/max-params` rule: two parameters at most, not counting `this` or inline callbacks.
 - `ts-library` preset: no extensions on relative imports, browser and Node globals.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.4.0...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.5.0...HEAD
+[0.5.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.4.0...@helderberto/eslint-config@0.5.0
 [0.4.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.3.1...@helderberto/eslint-config@0.4.0
 [0.3.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.3.0...@helderberto/eslint-config@0.3.1
 [0.3.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.2.0...@helderberto/eslint-config@0.3.0
