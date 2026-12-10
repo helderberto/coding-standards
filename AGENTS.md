@@ -30,3 +30,4 @@ ESLint and Prettier enforce most of the style: braces, two parameters at most, f
 - Vitest globals are on: `describe`, `it`, `expect` and `vi` need no import.
 - Never raise a timeout to fix a slow or flaky test. Find the slow step.
 - Keep test output free of warnings.
+- Assert against the exported constant the code renders, not a copy of its text. Write a literal only when the value itself is the behavior under test, like a URL or a date format.
