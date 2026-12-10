@@ -22,6 +22,11 @@ describe.each([
     ['a Playwright spec sleeping', 'react/e2e/sleep.spec.ts', 'playwright/no-wait-for-timeout'],
     ['an image without alt text', 'react/image.tsx', 'jsx-a11y-x/alt-text'],
     ['a test waiting through vi.waitFor', 'react/vi-wait-for.test.tsx', 'no-restricted-properties'],
+    [
+      'a component with a render helper',
+      'react/render-helper.tsx',
+      'helderberto/no-render-helpers',
+    ],
   ])('fails lint on %s', async (_case, file, ruleId) => {
     expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
   });
@@ -37,6 +42,8 @@ describe.each([
     ['a stylesheet import with its extension', 'react/styled.ts'],
     ['a test querying by role through screen', 'react/role-query.test.tsx'],
     ['a Playwright spec querying through page', 'react/e2e/home.spec.ts'],
+    ['a library render prop passed inline', 'react/inline-render-prop.tsx'],
+    ['a test with a render helper', 'react/render-helper.test.tsx'],
   ])('passes lint on %s', async (_case, file) => {
     expect(await ruleIdsFor({ linter, file })).toEqual([]);
   });

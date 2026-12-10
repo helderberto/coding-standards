@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `react-app` and `react-library` add `helderberto/no-render-helpers`: no function, method or class field named `renderX` outside tests. Extract a component; pass a library render prop inline.
+
 ## [0.4.0] - 2026-12-07
 
 ### Added

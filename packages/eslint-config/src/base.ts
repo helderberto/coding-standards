@@ -8,6 +8,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 import { maxParams } from './max-params.ts';
+import { noRenderHelpers } from './no-render-helpers.ts';
 import { NO_ENUMS, NO_EXPORT_ALL, NO_LET, NO_PARENT_IMPORTS, NO_PUSH } from './syntax.ts';
 
 export const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
@@ -35,7 +36,10 @@ export const base = ({ extensions, globals }: BaseOptions) =>
     tseslint.configs.strict,
     {
       languageOptions: { globals },
-      plugins: { 'import-x': importX, helderberto: { rules: { 'max-params': maxParams } } },
+      plugins: {
+        'import-x': importX,
+        helderberto: { rules: { 'max-params': maxParams, 'no-render-helpers': noRenderHelpers } },
+      },
       settings: {
         'import-x/extensions': MODULE_EXTENSIONS,
         'import-x/resolver-next': [createTypeScriptImportResolver()],

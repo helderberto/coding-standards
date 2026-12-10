@@ -33,6 +33,7 @@ export const react = defineConfig(
   hooks,
   { rules: Object.fromEntries(duplicateHookRules) },
   jsxA11y.configs.recommended,
+  { ignores: TEST_FILES, rules: { 'helderberto/no-render-helpers': 'error' } },
   { files: TEST_FILES, ignores: E2E_FILES, ...testingLibrary.configs['flat/react'] },
   {
     files: TEST_FILES,
