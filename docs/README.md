@@ -4,7 +4,8 @@ How the coding standards are planned and why each choice was made. Start with th
 
 ## Start here
 
-- [Root README](../README.md): set up a project, and how this repo works. Each package README shows its own config.
+- [Creating projects](./creating-projects.md): start a new project with `pnpm create @helderberto` or `npm create @helderberto`, pick a profile, and keep it in step.
+- [Root README](../README.md): set up a project by hand, and how this repo works. Each package README shows its own config.
 - [Plan](./plan.md): every settled decision in one table, the build order, the order projects move over, and what to check before building.
 - [Testing](./testing.md): how tests work, why MSW mocks HTTP in unit and integration tests and `page.route` in end-to-end tests, and which rules lint enforces.
 
@@ -35,5 +36,7 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0020](./adr/0020-playwright-allows-raw-locators.md)        | Playwright specs may use `page.locator()`; `no-raw-locators` is dropped                 |
 | [0021](./adr/0021-node-and-react-best-practices.md)         | Node presets check promises with types; React presets add four `@eslint-react` rules    |
 | [0022](./adr/0022-go-best-practices-linters.md)             | Go linters from the Go style guides, and govulncheck in CI                              |
+| [0023](./adr/0023-create-sync-and-check.md)                 | Projects start from templates; `sync` keeps their shared files in step                  |
+| [0024](./adr/0024-node-app-express-shell-orpc-contract.md)  | `node-app` serves a versioned oRPC contract inside an Express shell                     |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.

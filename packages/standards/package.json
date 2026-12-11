@@ -1,0 +1,41 @@
+{
+  "name": "@helderberto/standards",
+  "version": "0.0.0",
+  "description": "Start a project from a profile, and keep its shared files in step",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helderberto/coding-standards.git",
+    "directory": "packages/standards"
+  },
+  "bin": {
+    "standards": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "agents",
+    "dist",
+    "files",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && rm -rf agents && cp -R ../../agents agents",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
+    "@types/node": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

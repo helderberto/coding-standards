@@ -1,0 +1,4 @@
+{
+  "extends": "@helderberto/tsconfig/react-library",
+  "include": ["src", "*.ts"]
+}

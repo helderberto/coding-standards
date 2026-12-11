@@ -1,0 +1,9 @@
+{
+  "extends": "@helderberto/tsconfig/react-app",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "e2e", "*.ts"]
+}

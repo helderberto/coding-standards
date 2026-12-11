@@ -2,6 +2,14 @@
 
 For a long-running Node process, such as an HTTP API or a worker, on either Node profile.
 
+### Layout
+
+- `contract/v<n>/`: the API's routes, inputs and outputs as oRPC procedures with Zod schemas. It routes, validates and generates the OpenAPI document at `/v<n>/openapi.json`. Within a version, changes are additive only. A breaking change ships as the next version, served beside the old one.
+- `http/v<n>/`: implements the contract. Handlers stay thin: parse nothing by hand, call a module, return the output.
+- `modules/<domain>/`: the domain logic, with no Express or oRPC import. Other code imports a module only through its `index.ts`.
+- `lib/`: shared infrastructure, such as the logger. `config/`: the parsed environment.
+- Express is only the shell: security headers, the request logger, health, 404 and the error handler. A route goes in Express only when oRPC can't serve it, such as a webhook that needs the raw body.
+
 ### Async
 
 - Await every promise, or hand it to something that handles its rejection. Lint enforces it with type information (`no-floating-promises`, `no-misused-promises`), so every TypeScript file must belong to a `tsconfig.json`.

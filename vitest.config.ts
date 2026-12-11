@@ -5,7 +5,7 @@ export default mergeConfig(
   nodeApp,
   defineConfig({
     test: {
-      exclude: [...configDefaults.exclude, '.claude/**', '**/fixtures/**'],
+      exclude: [...configDefaults.exclude, '.claude/**', '**/fixtures/**', '**/templates/**'],
     },
   }),
 );

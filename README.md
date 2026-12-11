@@ -16,10 +16,20 @@ Which language fits which kind of project, and why, is in [ADR 0017](./docs/adr/
 | [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                                              | [![downloads](https://img.shields.io/npm/dm/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config)     |
 | [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config) |
 | [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release)                 |
+| [`@helderberto/standards`](./packages/standards)             | a CLI: create, sync, check                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/standards)](https://www.npmjs.com/package/@helderberto/standards)             |
+| [`@helderberto/create`](./packages/create)                   | `pnpm create @helderberto`                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/create)](https://www.npmjs.com/package/@helderberto/create)                   |
 
 Each package's README shows its install command and config file.
 
-## Set up a project
+## Start a new project
+
+```sh
+pnpm create @helderberto
+```
+
+It asks what you're building and writes a project that already follows these standards, with passing tests and CI. [Creating projects](./docs/creating-projects.md) covers each profile, what you get and how to keep a project in step.
+
+## Set up a project by hand
 
 Every project installs the shared packages and the tools they configure. The packages declare those tools as peer dependencies, so the project owns their versions:
 

@@ -1,1 +1,3 @@
 pnpm-lock.yaml
+# Template workflows hold {{placeholders}}, so they're YAML only once filled. Each generated project checks its own.
+packages/standards/templates/**/_github/workflows/

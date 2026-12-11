@@ -42,3 +42,74 @@ jobs:
       - run: golangci-lint fmt --config files/.golangci.yml --diff ./...
       - run: go test -race ./...
       - run: go tool govulncheck ./...
+
+  # Starts a project from each template and runs its own checks, so a preset change can't break one unnoticed.
+  templates:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [node-app, ts-library, react-library, react-app]
+        pm: [pnpm, npm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node "$GITHUB_WORKSPACE/packages/standards/dist/cli.js" create ${{ matrix.profile }} generated --pm ${{ matrix.pm }}
+        working-directory: ${{ runner.temp }}
+      # The shared packages as this commit builds them, so a rule change that breaks a template fails here.
+      - run: pnpm -r --filter './packages/*' exec pnpm pack --pack-destination "$RUNNER_TEMP/packs"
+      - name: Check the generated project
+        working-directory: ${{ runner.temp }}/generated
+        run: |
+          git init --quiet
+          for name in $(jq -r '(.dependencies // {}) + (.devDependencies // {}) | keys[] | select(startswith("@helderberto/"))' package.json); do
+            ls "$RUNNER_TEMP"/packs/helderberto-"${name#@helderberto/}"-[0-9]*.tgz
+          done | xargs ${{ matrix.pm }} add -D
+          ${{ matrix.pm }} run typecheck
+          ${{ matrix.pm }} run lint
+          ${{ matrix.pm }} run format:check
+          ${{ matrix.pm }} run test
+          ${{ matrix.pm }} run --if-present build
+      - if: matrix.profile == 'react-app'
+        name: End-to-end tests of the generated project
+        working-directory: ${{ runner.temp }}/generated
+        run: |
+          ${{ matrix.pm }} exec playwright install --with-deps chromium
+          ${{ matrix.pm }} run test:e2e
+
+  templates-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node "$GITHUB_WORKSPACE/packages/standards/dist/cli.js" create go example.com/acme/generated
+        working-directory: ${{ runner.temp }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ${{ runner.temp }}/generated/go.mod
+      # Uses the go/ module from this checkout, so a change to it is tested before its tag exists.
+      - name: Sync the shared Go files
+        working-directory: ${{ runner.temp }}/generated
+        run: |
+          go mod edit -replace "github.com/helderberto/coding-standards/go=$GITHUB_WORKSPACE/go"
+          go get -tool github.com/helderberto/coding-standards/go/cmd/standards
+          go tool standards sync
+          go mod tidy
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.15.0
+          working-directory: ${{ runner.temp }}/generated
+      - run: golangci-lint fmt --diff ./...
+        working-directory: ${{ runner.temp }}/generated
+      - run: go test -race ./...
+        working-directory: ${{ runner.temp }}/generated
