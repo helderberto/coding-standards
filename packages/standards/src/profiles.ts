@@ -1,29 +1,66 @@
 interface Profile {
+  readonly summary: string;
+  readonly pickWhen: string;
+  readonly notFor: string;
+  readonly stack: readonly string[];
   readonly templates: readonly string[];
   readonly agents: readonly string[];
   readonly nextSteps: readonly string[];
 }
 
-const NODE_AGENTS = ['general'];
 const NODE_STEPS = ['pnpm install'];
 const GO_STEPS = [
   'go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest',
   'go tool standards sync',
   'go mod tidy',
 ];
-
-function node({ profile, agents }: { profile: string; agents: readonly string[] }): Profile {
-  return {
-    templates: ['node', profile],
-    agents: [...NODE_AGENTS, profile, ...agents],
-    nextSteps: NODE_STEPS,
-  };
-}
+const NODE_TOOLS = ['TypeScript', 'ESLint', 'Prettier', 'Vitest', 'lefthook', 'pnpm'];
 
 export const PROFILES: Readonly<Record<string, Profile>> = {
-  'node-app': node({ profile: 'node-app', agents: ['node-service'] }),
-  'ts-library': node({ profile: 'ts-library', agents: [] }),
-  'react-library': node({ profile: 'react-library', agents: [] }),
-  'react-app': node({ profile: 'react-app', agents: [] }),
-  go: { templates: ['go'], agents: ['go'], nextSteps: GO_STEPS },
+  'node-app': {
+    summary: 'an HTTP API or backend that Node runs as a long-lived process',
+    pickWhen:
+      'a backend whose types the frontend shares, an LLM app, an MCP server, or repo scripts',
+    notFor: 'code other projects install (ts-library), or a service that ships as one binary (go)',
+    stack: ['Node runs TypeScript with no build', 'node:http', ...NODE_TOOLS],
+    templates: ['node', 'node-app'],
+    agents: ['general', 'node-app', 'node-service'],
+    nextSteps: NODE_STEPS,
+  },
+  'ts-library': {
+    summary: 'a TypeScript package other projects install, with no React',
+    pickWhen: 'shared logic that runs in Node, the browser, or both',
+    notFor: 'components or hooks (react-library), or an app nobody installs (node-app)',
+    stack: ['tsdown: ESM, CommonJS and types', ...NODE_TOOLS],
+    templates: ['node', 'ts-library'],
+    agents: ['general', 'ts-library'],
+    nextSteps: NODE_STEPS,
+  },
+  'react-library': {
+    summary: 'React components or hooks other projects install',
+    pickWhen: 'UI or hooks shared by more than one React app',
+    notFor: 'logic with no React (ts-library), or a whole app (react-app)',
+    stack: ['React as a peer', 'tsdown', 'Testing Library', 'jsdom', ...NODE_TOOLS],
+    templates: ['node', 'react-library'],
+    agents: ['general', 'react-library'],
+    nextSteps: NODE_STEPS,
+  },
+  'react-app': {
+    summary: 'a browser app that Vite builds into static files',
+    pickWhen: 'a dashboard, tool or app behind a sign-in, where search engines do not matter',
+    notFor: 'pages that need server rendering or SEO: use a framework such as TanStack Start',
+    stack: ['React', 'Vite', 'Testing Library', 'jsdom', ...NODE_TOOLS],
+    templates: ['node', 'react-app'],
+    agents: ['general', 'react-app'],
+    nextSteps: NODE_STEPS,
+  },
+  go: {
+    summary: 'a CLI, TUI, crawler, worker or small service that ships as one binary',
+    pickWhen: 'users install it, or it runs as a daemon with heavy concurrency',
+    notFor: 'a backend whose types a TypeScript frontend shares (node-app)',
+    stack: ['Go', 'testify', 'golangci-lint', 'lefthook'],
+    templates: ['go'],
+    agents: ['go'],
+    nextSteps: GO_STEPS,
+  },
 };

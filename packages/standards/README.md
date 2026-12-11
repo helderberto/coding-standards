@@ -16,6 +16,8 @@ pnpm dlx @helderberto/standards create <profile> <name>
 | `react-app`     | a React app built with Vite                      |
 | `go`            | a Go CLI or service; `<name>` is the module path |
 
+Not sure which? `pnpm dlx @helderberto/standards profiles` prints what each one is for, when to pick it, what it's not for, and its stack. They're declared in [`src/profiles.ts`](./src/profiles.ts).
+
 `create` writes the folder `<name>` (its last segment), with the presets wired, a passing test, CI, and an `AGENTS.md` built from the profile's rules. It prints the next commands to run.
 
 ## Sync and check

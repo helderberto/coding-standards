@@ -9,6 +9,7 @@ export const EXIT = { ok: 0, drift: 1, error: 1, usage: 2 } as const;
 const USAGE = [
   'Usage: standards <command>',
   `  create <profile> <name>  start a project; profiles: ${Object.keys(PROFILES).join(', ')}`,
+  '  profiles                 what each profile is for, to pick one',
   '  sync                     write the shared files',
   '  check                    fail when a shared file differs',
 ];
@@ -56,6 +57,16 @@ async function runSync({ root, log }: MainOptions) {
   return EXIT.ok;
 }
 
+function runProfiles({ log }: MainOptions) {
+  for (const [name, profile] of Object.entries(PROFILES)) {
+    log(`${name}: ${profile.summary}`);
+    log(`  pick when: ${profile.pickWhen}`);
+    log(`  not for:   ${profile.notFor}`);
+    log(`  stack:     ${profile.stack.join(', ')}`);
+  }
+  return EXIT.ok;
+}
+
 async function dispatch(options: MainOptions): Promise<number | null> {
   const [command, ...rest] = options.argv;
   if (command === 'create' && rest.length === 2) {
@@ -70,6 +81,9 @@ async function dispatch(options: MainOptions): Promise<number | null> {
   }
   if (command === 'sync') {
     return runSync(options);
+  }
+  if (command === 'profiles') {
+    return runProfiles(options);
   }
   return null;
 }

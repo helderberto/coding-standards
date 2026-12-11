@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { EXIT, main } from './main.ts';
+import { PROFILES } from './profiles.ts';
 
 let root = '';
 let lines: string[] = [];
@@ -59,7 +60,18 @@ describe('main', () => {
     expect(lines).toEqual(['widget: folder already exists']);
   });
 
-  it.each([[[]], [['deploy']], [['create', 'go']], [['check', 'extra']]])(
+  it('describes every profile, so the choice is easy', async () => {
+    expect(await run(['profiles'])).toBe(EXIT.ok);
+
+    for (const [name, profile] of Object.entries(PROFILES)) {
+      expect(lines).toContain(`${name}: ${profile.summary}`);
+      expect(lines).toContain(`  pick when: ${profile.pickWhen}`);
+      expect(lines).toContain(`  not for:   ${profile.notFor}`);
+      expect(lines).toContain(`  stack:     ${profile.stack.join(', ')}`);
+    }
+  });
+
+  it.each([[[]], [['deploy']], [['create', 'go']], [['check', 'extra']], [['profiles', 'go']]])(
     'prints usage for %j',
     async (argv) => {
       expect(await run(argv)).toBe(EXIT.usage);
