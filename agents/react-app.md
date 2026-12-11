@@ -10,7 +10,7 @@
 
 ## End-to-end tests
 
-- Playwright tests what a user sees and does. Locate by role, label or text (`getByRole`, `getByLabel`, `getByText`). Lint rejects CSS and XPath locators and `getByTitle`.
+- Playwright tests what a user sees and does. Locate by role, label or text (`getByRole`, `getByLabel`, `getByText`). Lint rejects a CSS locator that a `getBy*` method could replace, and `getByTitle`. Keep `page.locator()` for what no user sees, such as meta tags in the document head or fields inside a third-party iframe.
 - Narrow a locator by chaining and `filter({ hasText })`, not with `nth()`.
 - Each test owns its data, storage and cookies, and passes alone and in any order. Shared setup goes in `beforeEach`. Sign in once in a setup project and reuse its storage state.
 - Test only what you control. Stub third-party services with `page.route`.

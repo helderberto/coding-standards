@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `react-app` and `react-library` drop `playwright/no-raw-locators`, which failed legitimate `page.locator()` checks of meta tags, JSON-LD and third-party iframes. `playwright/prefer-native-locators` still rejects a CSS locator that a `getBy*` method could replace.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added

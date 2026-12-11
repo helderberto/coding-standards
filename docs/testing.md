@@ -71,16 +71,16 @@ An end-to-end test runs the real app against the project's own API, so it mocks 
 
 ## What lint enforces and what agents follow
 
-| Rule                                                    | Source          | How                                                                       |
-| ------------------------------------------------------- | --------------- | ------------------------------------------------------------------------- |
-| Query by role, then label, then text                    | Testing Library | Testing Library lint rules, then guidance                                 |
-| `userEvent.setup()`, never `fireEvent`                  | Testing Library | `testing-library/prefer-user-event`, `prefer-user-event-setup`            |
-| No class name or CSS assertions                         | Testing Library | guidance: allowed when the style is the behavior                          |
-| User-facing Playwright locators, no CSS, XPath or title | Playwright      | `playwright/no-raw-locators`, `prefer-native-locators`, `no-get-by-title` |
-| Web-first assertions, awaited                           | Playwright      | `playwright/prefer-web-first-assertions`, `missing-playwright-await`      |
-| Isolated tests, sign-in once in a setup project         | Playwright      | guidance                                                                  |
-| Third-party stubs with `page.route`                     | Playwright      | guidance                                                                  |
-| Traces `on-first-retry` on CI                           | Playwright      | guidance                                                                  |
-| HTTP mocked with MSW, never by replacing `fetch`        | MSW             | `no-restricted-syntax` in every preset                                    |
-| One `setupServer`, overrides through `server.use()`     | MSW             | guidance                                                                  |
-| No request assertions                                   | MSW             | guidance                                                                  |
+| Rule                                                | Source          | How                                                                  |
+| --------------------------------------------------- | --------------- | -------------------------------------------------------------------- |
+| Query by role, then label, then text                | Testing Library | Testing Library lint rules, then guidance                            |
+| `userEvent.setup()`, never `fireEvent`              | Testing Library | `testing-library/prefer-user-event`, `prefer-user-event-setup`       |
+| No class name or CSS assertions                     | Testing Library | guidance: allowed when the style is the behavior                     |
+| User-facing Playwright locators, no title           | Playwright      | `playwright/prefer-native-locators`, `no-get-by-title`               |
+| Web-first assertions, awaited                       | Playwright      | `playwright/prefer-web-first-assertions`, `missing-playwright-await` |
+| Isolated tests, sign-in once in a setup project     | Playwright      | guidance                                                             |
+| Third-party stubs with `page.route`                 | Playwright      | guidance                                                             |
+| Traces `on-first-retry` on CI                       | Playwright      | guidance                                                             |
+| HTTP mocked with MSW, never by replacing `fetch`    | MSW             | `no-restricted-syntax` in every preset                               |
+| One `setupServer`, overrides through `server.use()` | MSW             | guidance                                                             |
+| No request assertions                               | MSW             | guidance                                                             |
