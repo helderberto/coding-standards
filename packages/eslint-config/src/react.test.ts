@@ -67,6 +67,11 @@ describe.each([
       'react/render-helper.tsx',
       'helderberto/no-render-helpers',
     ],
+    [
+      'a component typing its props inline',
+      'react/inline-props.tsx',
+      'helderberto/props-interface',
+    ],
   ])('fails lint on %s', async (_case, file, ruleId) => {
     expect(await ruleIdsFor({ linter, file })).toContain(ruleId);
   });

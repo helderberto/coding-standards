@@ -1,6 +1,10 @@
 import { useState } from 'react';
 
-export function Toggle({ enabled }: { enabled: boolean }) {
+interface ToggleProps {
+  enabled: boolean;
+}
+
+export function Toggle({ enabled }: ToggleProps) {
   if (enabled) {
     const [on] = useState(true);
     return <p>{String(on)}</p>;

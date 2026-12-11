@@ -3,11 +3,20 @@ import { createContext, type ReactNode, useMemo } from 'react';
 const NO_TAGS: string[] = [];
 const ThemeContext = createContext({ dark: false });
 
-export function Tags({ tags = NO_TAGS }: { tags?: string[] }) {
+interface TagsProps {
+  tags?: string[];
+}
+
+export function Tags({ tags = NO_TAGS }: TagsProps) {
   return <p>{tags.join(', ')}</p>;
 }
 
-export function ThemeProvider({ dark, children }: { dark: boolean; children: ReactNode }) {
+interface ThemeProviderProps {
+  dark: boolean;
+  children: ReactNode;
+}
+
+export function ThemeProvider({ dark, children }: ThemeProviderProps) {
   const value = useMemo(() => ({ dark }), [dark]);
   return (
     <ThemeContext value={value}>
