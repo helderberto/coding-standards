@@ -1,0 +1,10 @@
+savePrefix: ''
+
+engineStrict: true
+
+allowBuilds:
+  lefthook: false
+
+# Shared configs from helderberto/coding-standards install as soon as they're published.
+minimumReleaseAgeExclude:
+  - '@helderberto/*'

@@ -1,2 +1,10 @@
 extends:
   - node_modules/@helderberto/lefthook-config/lefthook.yml
+
+# ESLint 10 lints a file with its nearest config, so a staged template file would load the template's own config.
+# CI lints the templates inside projects generated from them.
+pre-commit:
+  jobs:
+    - name: lint
+      exclude:
+        - 'packages/standards/templates/**'

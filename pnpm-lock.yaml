@@ -415,6 +415,15 @@ importers:
         specifier: 'catalog:'
         version: 26.6.11
 
+  packages/standards:
+    devDependencies:
+      '@helderberto/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+
   packages/tsconfig:
     dependencies:
       typescript:

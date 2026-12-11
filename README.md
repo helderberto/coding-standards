@@ -16,6 +16,7 @@ Which language fits which kind of project, and why, is in [ADR 0017](./docs/adr/
 | [`@helderberto/tsdown-config`](./packages/tsdown-config)     | `react-library`, `ts-library`                                              | [![downloads](https://img.shields.io/npm/dm/@helderberto/tsdown-config)](https://www.npmjs.com/package/@helderberto/tsdown-config)     |
 | [`@helderberto/lefthook-config`](./packages/lefthook-config) | one config                                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/lefthook-config)](https://www.npmjs.com/package/@helderberto/lefthook-config) |
 | [`@helderberto/release`](./packages/release)                 | a CLI: draft, cut, publish                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/release)](https://www.npmjs.com/package/@helderberto/release)                 |
+| [`@helderberto/standards`](./packages/standards)             | a CLI: create, sync, check                                                 | [![downloads](https://img.shields.io/npm/dm/@helderberto/standards)](https://www.npmjs.com/package/@helderberto/standards)             |
 
 Each package's README shows its install command and config file.
 

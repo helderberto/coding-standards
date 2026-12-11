@@ -1,0 +1,69 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { EXIT, main } from './main.ts';
+
+let root = '';
+let lines: string[] = [];
+
+const run = (argv: string[]) => main({ argv, root, log: (line) => lines.push(line) });
+
+beforeEach(async () => {
+  root = await mkdtemp(join(tmpdir(), 'standards-main-'));
+  lines = [];
+});
+
+afterEach(async () => {
+  await rm(root, { recursive: true, force: true });
+});
+
+describe('main', () => {
+  it('lists drifted files and fails the check', async () => {
+    expect(await run(['check'])).toBe(EXIT.drift);
+    expect(lines).toEqual([
+      'drifted .editorconfig',
+      'drifted .gitattributes',
+      'Run `standards sync` to fix.',
+    ]);
+  });
+
+  it('passes the check after a sync', async () => {
+    expect(await run(['sync'])).toBe(EXIT.ok);
+    expect(lines).toEqual(['wrote .editorconfig', 'wrote .gitattributes']);
+    expect(await run(['check'])).toBe(EXIT.ok);
+  });
+
+  it('creates a project and prints the next steps', async () => {
+    expect(await run(['create', 'ts-library', 'widget'])).toBe(EXIT.ok);
+    expect(lines).toEqual(['Created widget', 'cd widget', 'pnpm install']);
+  });
+
+  it('prints the Go next steps', async () => {
+    expect(await run(['create', 'go', 'github.com/acme/tool'])).toBe(EXIT.ok);
+    expect(lines).toEqual([
+      'Created tool',
+      'cd tool',
+      'go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest',
+      'go tool standards sync',
+      'go mod tidy',
+    ]);
+  });
+
+  it('reports an error without a stack', async () => {
+    await writeFile(join(root, 'widget'), '');
+
+    expect(await run(['create', 'ts-library', 'widget'])).toBe(EXIT.error);
+    expect(lines).toEqual(['widget: folder already exists']);
+  });
+
+  it.each([[[]], [['deploy']], [['create', 'go']], [['check', 'extra']]])(
+    'prints usage for %j',
+    async (argv) => {
+      expect(await run(argv)).toBe(EXIT.usage);
+      expect(lines[0]).toMatch(/^Usage: standards/);
+    },
+  );
+});
