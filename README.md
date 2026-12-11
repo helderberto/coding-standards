@@ -70,6 +70,8 @@ Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` fo
 
 [`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
 
+[Testing](./docs/testing.md) explains how tests work under these standards and links the upstream guides the rules come from: Testing Library, Playwright and MSW. Unit and integration tests mock HTTP with MSW; end-to-end tests stub third parties with Playwright's `page.route`.
+
 [`.github/`](./.github/) holds the pull request and issue templates every project copies: [`pull_request_template.md`](./.github/pull_request_template.md) and [`ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/) (bug report, feature request). A bug report and a pull request both require screenshots or other evidence. In `ISSUE_TEMPLATE/config.yml`, point the security link at the project's own repository.
 
 ## Set up a Go project
