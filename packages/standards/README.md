@@ -1,5 +1,7 @@
 # @helderberto/standards
 
+[![npm](https://img.shields.io/npm/v/@helderberto/standards)](https://www.npmjs.com/package/@helderberto/standards) [![downloads](https://img.shields.io/npm/dm/@helderberto/standards)](https://www.npmjs.com/package/@helderberto/standards)
+
 Start a project from a profile, then keep its shared files in step with [coding-standards](https://github.com/helderberto/coding-standards).
 
 ## Create

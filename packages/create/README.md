@@ -1,5 +1,7 @@
 # @helderberto/create
 
+[![npm](https://img.shields.io/npm/v/@helderberto/create)](https://www.npmjs.com/package/@helderberto/create) [![downloads](https://img.shields.io/npm/dm/@helderberto/create)](https://www.npmjs.com/package/@helderberto/create)
+
 Start a project from a [coding-standards](https://github.com/helderberto/coding-standards) profile.
 
 ```sh
