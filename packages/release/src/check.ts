@@ -14,7 +14,14 @@ const UNSHIPPED = [
   /^docs\//,
   /^fixtures\//,
   /^src\/.*\.test\.[cm]?[jt]sx?$/,
+  /^\./,
+  /^(AGENTS|CLAUDE)\.md$/,
+  /^(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|pnpm-workspace\.yaml)$/,
+  /^(tsconfig[^/]*\.json|lefthook\.ya?ml|[^/]+\.config\.[cm]?[jt]s)$/,
 ];
+
+// package.json fields that only the repo's own tooling reads.
+const UNSHIPPED_FIELDS = ['devDependencies', 'scripts', 'packageManager'];
 
 interface CheckOptions {
   readonly context: Context;
@@ -35,20 +42,39 @@ function prefixOf(pkg: Package): string {
   return pkg.path === '.' ? '' : `${pkg.path}/`;
 }
 
-async function changesOf({ pkg, changed }: Omit<PackageCheck, 'options'>): Promise<string[]> {
+async function baseManifest({ options, pkg }: Omit<PackageCheck, 'changed'>) {
+  const args = ['show', `${options.base}:${prefixOf(pkg)}package.json`];
+  const manifest = await git({ context: options.context, args }).catch(() => null);
+  return manifest === null ? null : Object(JSON.parse(manifest));
+}
+
+function shippedFields(manifest: unknown): string {
+  const entries = Object.entries(Object(manifest)).filter(
+    ([key]) => !UNSHIPPED_FIELDS.includes(key),
+  );
+  return JSON.stringify(entries);
+}
+
+async function manifestShips({ options, pkg }: Omit<PackageCheck, 'changed'>) {
+  const before = await baseManifest({ options, pkg });
+  return before === null || shippedFields(before) !== shippedFields(await readManifest(pkg.dir));
+}
+
+async function changesOf({ options, pkg, changed }: PackageCheck): Promise<string[]> {
   const prefix = prefixOf(pkg);
   const watch = stringList(Object((await readManifest(pkg.dir))['release'])['watch']);
   const shipped = (file: string) =>
     !UNSHIPPED.some((pattern) => pattern.test(file.slice(prefix.length)));
   const own = changed.filter((file) => file.startsWith(prefix) && shipped(file));
   const watched = changed.filter((file) => watch.some((path) => file.startsWith(path)));
-  return [...own, ...watched];
+  const manifest = `${prefix}package.json`;
+  const ships = !own.includes(manifest) || (await manifestShips({ options, pkg }));
+  return [...own, ...watched].filter((file) => ships || file !== manifest);
 }
 
 async function baseVersion({ options, pkg }: Omit<PackageCheck, 'changed'>) {
-  const args = ['show', `${options.base}:${prefixOf(pkg)}package.json`];
-  const manifest = await git({ context: options.context, args }).catch(() => null);
-  return manifest === null ? null : String(Object(JSON.parse(manifest))['version']);
+  const manifest = await baseManifest({ options, pkg });
+  return manifest === null ? null : String(manifest['version']);
 }
 
 async function problemOf({ options, pkg, changed }: PackageCheck): Promise<string | null> {
@@ -56,7 +82,7 @@ async function problemOf({ options, pkg, changed }: PackageCheck): Promise<strin
   if (pkg.private || changelog === null) {
     return null;
   }
-  const files = await changesOf({ pkg, changed });
+  const files = await changesOf({ options, pkg, changed });
   const listed = (UNRELEASED.exec(changelog)?.[1] ?? '').trim() !== '';
   if (files.length === 0 || listed) {
     return null;
