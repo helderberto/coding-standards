@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-11
+
 ### Added
 
 - `react-app` and `react-library` require a named props type in `.tsx` files (`helderberto/props-interface`): a component's props declare an interface, such as `ListProps`, instead of an inline object type like `Readonly<{ filter?: Filter }>`.
@@ -83,7 +85,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helderberto/max-params` rule: two parameters at most, not counting `this` or inline callbacks.
 - `ts-library` preset: no extensions on relative imports, browser and Node globals.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.7.0...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.8.0...HEAD
+[0.8.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.7.0...@helderberto/eslint-config@0.8.0
 [0.7.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.1...@helderberto/eslint-config@0.7.0
 [0.6.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.0...@helderberto/eslint-config@0.6.1
 [0.6.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.5.0...@helderberto/eslint-config@0.6.0
