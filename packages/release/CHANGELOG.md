@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `check` ignores repo tooling, which a release doesn't ship: dotfiles and `.github/`, lockfiles, `pnpm-workspace.yaml`, `tsconfig*.json`, `lefthook.yml`, `*.config.*` files, `AGENTS.md` and `CLAUDE.md`. A `package.json` change counts only when it touches more than `devDependencies`, `scripts` and `packageManager`. Before, a single-package repo needed a changelog entry for every chore.
+
 ## [0.2.1] - 2026-12-11
 
 ### Fixed

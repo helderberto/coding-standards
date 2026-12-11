@@ -96,6 +96,48 @@ describe('check', () => {
     expect(await check_(gitWith({ changed }))).toEqual([]);
   });
 
+  it('ignores repo tooling in a single-package repo', async () => {
+    await writeFile(join(root, 'pnpm-workspace.yaml'), "savePrefix: ''\n");
+    await writePackage({
+      dir: '.',
+      manifest: { name: 'tool', version: '1.0.0' },
+      changelog: EMPTY,
+    });
+    const changed = [
+      '.github/workflows/ci.yml',
+      '.npmrc',
+      'pnpm-lock.yaml',
+      'pnpm-workspace.yaml',
+      'eslint.config.js',
+      'vitest.config.ts',
+      'tsconfig.json',
+      'lefthook.yml',
+      'AGENTS.md',
+      'src/cli.integration.test.ts',
+    ];
+
+    expect(await check_(gitWith({ changed }))).toEqual([]);
+  });
+
+  it('ignores a package.json that changes only devDependencies and scripts', async () => {
+    const manifest = { name: 'a', version: '1.0.0', devDependencies: { x: '2.0.0' }, scripts: {} };
+    await writePackage({ dir: 'packages/a', manifest, changelog: EMPTY });
+    const before = { ...manifest, devDependencies: { x: '1.0.0' }, scripts: { t: 'vitest' } };
+    const base = { 'packages/a/package.json': JSON.stringify(before) };
+
+    expect(await check_(gitWith({ changed: ['packages/a/package.json'], base }))).toEqual([]);
+  });
+
+  it('counts a package.json that changes what users install', async () => {
+    const manifest = { name: 'a', version: '1.0.0', dependencies: { x: '2.0.0' } };
+    await writePackage({ dir: 'packages/a', manifest, changelog: EMPTY });
+    const base = {
+      'packages/a/package.json': JSON.stringify({ ...manifest, dependencies: { x: '1.0.0' } }),
+    };
+
+    expect(await check_(gitWith({ changed: ['packages/a/package.json'], base }))).toHaveLength(1);
+  });
+
   it('passes a release, which moves the version', async () => {
     await writePackage({
       dir: 'packages/a',
