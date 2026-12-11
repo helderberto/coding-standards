@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import request from 'supertest';
 
-import { HEALTH_PATH, INTERNAL_ERROR_BODY, NOT_FOUND_BODY, createApp } from '#/app.ts';
+import { HEALTH_PATH, NOT_FOUND_BODY, createApp } from '#/app.ts';
+import { INTERNAL_ERROR_BODY } from '#/error-handler.ts';
 import { createLogger } from '#/logger.ts';
 
 function appWith(routes?: Router) {
   const lines: string[] = [];
-  const logger = createLogger({ write: (line: string) => lines.push(line) });
+  const logger = createLogger({ destination: { write: (line: string) => lines.push(line) } });
   return { app: createApp({ logger, routes }), lines };
 }
 

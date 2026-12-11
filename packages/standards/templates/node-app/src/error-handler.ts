@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from 'express';
 
-import { INTERNAL_ERROR_BODY } from '#/responses.ts';
+export const INTERNAL_ERROR_BODY = { error: 'internal_error' } as const;
 
 const STATUS = { clientError: 400, serverError: 500 } as const;
 

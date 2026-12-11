@@ -1,7 +1,7 @@
 import { createLogger } from '#/logger.ts';
 import { createShutdown } from '#/shutdown.ts';
 
-const logger = createLogger({ write: () => undefined });
+const logger = createLogger({ destination: { write: () => undefined } });
 const TIMEOUT_MS = 10;
 
 describe('createShutdown', () => {

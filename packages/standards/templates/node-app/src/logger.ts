@@ -9,8 +9,13 @@ const STATUS_CLIENT_ERROR = 400;
 
 export type { Logger };
 
-export function createLogger(destination?: DestinationStream): Logger {
-  return pino({}, destination);
+interface LoggerOptions {
+  readonly level?: string;
+  readonly destination?: DestinationStream;
+}
+
+export function createLogger({ level, destination }: LoggerOptions = {}): Logger {
+  return pino({ ...(level && { level }) }, destination);
 }
 
 export function requestLogger(logger: Logger) {

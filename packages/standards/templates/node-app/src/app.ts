@@ -5,11 +5,9 @@ import helmet from 'helmet';
 import { errorHandler } from '#/error-handler.ts';
 import { requestLogger } from '#/logger.ts';
 import type { Logger } from '#/logger.ts';
-import { NOT_FOUND_BODY } from '#/responses.ts';
-
-export { INTERNAL_ERROR_BODY, NOT_FOUND_BODY } from '#/responses.ts';
 
 export const HEALTH_PATH = '/health';
+export const NOT_FOUND_BODY = { error: 'not_found' } as const;
 
 const MAX_BODY = '100kb';
 const STATUS_NOT_FOUND = 404;

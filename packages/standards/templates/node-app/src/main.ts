@@ -4,9 +4,20 @@ import { createLogger } from '#/logger.ts';
 import { createShutdown } from '#/shutdown.ts';
 
 const REQUEST_TIMEOUT_MS = 30_000;
+// Longer than the 60 s idle timeout most load balancers use, so they never reuse a socket Node just closed.
+const KEEP_ALIVE_TIMEOUT_MS = 65_000;
+const HEADERS_TIMEOUT_MS = 66_000;
 
 const env = parseEnv(process.env);
-const logger = createLogger();
+const logger = createLogger({ level: env.LOG_LEVEL });
+
+// Log a crash as JSON so it reaches the log search, then exit: the process may be in a broken state.
+function crash(error: unknown) {
+  logger.fatal({ err: error }, 'crashed');
+  process.exit(1);
+}
+process.on('uncaughtException', crash);
+process.on('unhandledRejection', crash);
 
 const server = createApp({ logger }).listen(env.PORT, (error) => {
   if (error) {
@@ -16,6 +27,8 @@ const server = createApp({ logger }).listen(env.PORT, (error) => {
   logger.info(`listening on port ${env.PORT}`);
 });
 server.requestTimeout = REQUEST_TIMEOUT_MS;
+server.keepAliveTimeout = KEEP_ALIVE_TIMEOUT_MS;
+server.headersTimeout = HEADERS_TIMEOUT_MS;
 
 const shutDown = createShutdown({ server, logger, timeoutMs: env.SHUTDOWN_TIMEOUT_MS });
 
