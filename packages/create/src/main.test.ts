@@ -5,30 +5,118 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { main } from './main.ts';
+import type { Command, Ui } from './main.ts';
 
-let root = '';
-let lines: string[] = [];
+interface Answers {
+  readonly profile?: string | null;
+  readonly name?: string | null;
+  readonly setup?: boolean | null;
+}
 
-const run = (argv: string[]) => main({ argv, root, log: (line) => lines.push(line) });
+let cwd = '';
+let asked: string[] = [];
+let ran: Command[] = [];
+let shown: { done?: readonly string[]; failed?: string } = {};
+
+function fakeUi(answers: Answers = {}): Ui {
+  return {
+    intro: () => undefined,
+    pickProfile: async () => {
+      asked.push('profile');
+      return answers.profile ?? null;
+    },
+    askName: async () => {
+      asked.push('name');
+      return answers.name ?? null;
+    },
+    confirmSetup: async () => answers.setup ?? null,
+    step: (_label, work) => work(),
+    done: (lines) => {
+      shown = { ...shown, done: lines };
+    },
+    fail: (message) => {
+      shown = { ...shown, failed: message };
+    },
+  };
+}
+
+const exec = async (command: Command) => {
+  ran.push(command);
+};
+
+const exists = (path: string) =>
+  access(path).then(
+    () => true,
+    () => false,
+  );
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'create-'));
-  lines = [];
+  cwd = await mkdtemp(join(tmpdir(), 'create-'));
+  asked = [];
+  ran = [];
+  shown = {};
 });
 
 afterEach(async () => {
-  await rm(root, { recursive: true, force: true });
+  await rm(cwd, { recursive: true, force: true });
 });
 
 describe('main', () => {
-  it('starts a project the way standards create does', async () => {
-    expect(await run(['ts-library', 'widget'])).toBe(0);
-    await expect(access(join(root, 'widget', 'package.json'))).resolves.toBeUndefined();
-    expect(lines[0]).toBe('Created widget');
+  it('creates from arguments, then sets the project up', async () => {
+    const ui = fakeUi({ setup: true });
+
+    expect(await main({ argv: ['ts-library', 'widget'], cwd, ui, exec })).toBe(0);
+    expect(asked).toEqual([]);
+    expect(await exists(join(cwd, 'widget', 'package.json'))).toBe(true);
+    expect(ran.map(({ command, args }) => [command, ...args].join(' '))).toEqual([
+      'git init',
+      'pnpm install',
+    ]);
+    expect(ran.every((command) => command.cwd === join(cwd, 'widget'))).toBe(true);
+    expect(shown.done).toEqual(['cd widget']);
   });
 
-  it('lists the profiles when given none', async () => {
-    expect(await run([])).toBe(0);
-    expect(lines[0]).toMatch(/^node-app: /);
+  it('asks for the profile and the name it was not given', async () => {
+    const ui = fakeUi({ profile: 'react-app', name: 'web', setup: false });
+
+    expect(await main({ argv: [], cwd, ui, exec })).toBe(0);
+    expect(asked).toEqual(['profile', 'name']);
+    expect(await exists(join(cwd, 'web', 'index.html'))).toBe(true);
+  });
+
+  it('prints the setup steps when they are declined', async () => {
+    const ui = fakeUi({ setup: false });
+
+    await main({ argv: ['ts-library', 'widget'], cwd, ui, exec });
+
+    expect(ran).toEqual([]);
+    expect(shown.done).toEqual(['cd widget', 'git init', 'pnpm install']);
+  });
+
+  it('stops without creating anything when a prompt is cancelled', async () => {
+    expect(await main({ argv: [], cwd, ui: fakeUi(), exec })).toBe(1);
+    expect(shown.failed).toBe('Cancelled');
+    expect(await exists(join(cwd, 'widget'))).toBe(false);
+  });
+
+  it('reports an unknown profile', async () => {
+    expect(await main({ argv: ['rust', 'widget'], cwd, ui: fakeUi(), exec })).toBe(1);
+    expect(shown.failed).toMatch(/^rust: unknown profile/);
+  });
+
+  it('reports a failed setup step', async () => {
+    const failing = async () => {
+      throw new Error('pnpm: command not found');
+    };
+
+    const code = await main({
+      argv: ['ts-library', 'widget'],
+      cwd,
+      ui: fakeUi({ setup: true }),
+      exec: failing,
+    });
+
+    expect(code).toBe(1);
+    expect(shown.failed).toBe('pnpm: command not found');
   });
 });

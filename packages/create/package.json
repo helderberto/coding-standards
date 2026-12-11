@@ -20,7 +20,9 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@helderberto/standards": "workspace:*"
+    "@clack/prompts": "1.9.0",
+    "@helderberto/standards": "workspace:*",
+    "chalk": "6.0.1"
   },
   "devDependencies": {
     "@helderberto/tsconfig": "workspace:*",
