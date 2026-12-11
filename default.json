@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset. A project extends it with github>helderberto/coding-standards.",
+  "extends": ["config:recommended", "schedule:weekly", "group:allNonMajor"],
+  "dependencyDashboard": true,
+  "automerge": false,
+  "rangeStrategy": "pin",
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "engines and peer ranges say what a package supports, so they stay ranges.",
+      "matchDepTypes": ["engines", "peerDependencies"],
+      "rangeStrategy": "auto"
+    },
+    {
+      "description": "Node moves .tool-versions and engines together, only to an LTS major.",
+      "matchPackageNames": ["node"],
+      "matchDatasources": ["node-version"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "@types/node majors ship before the Node LTS, so bump them by hand in the Node PR.",
+      "matchPackageNames": ["@types/node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": ".tool-versions and packageManager pin the same pnpm.",
+      "matchPackageNames": ["pnpm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "pnpm"
+    }
+  ],
+  "asdf": {
+    "description": "Templates ship .tool-versions as _tool-versions, since npm drops dotfiles.",
+    "managerFilePatterns": ["/(^|/)_tool-versions$/"]
+  },
+  "github-actions": {
+    "description": "Templates ship .github as _github.",
+    "managerFilePatterns": ["/(^|/)_github/workflows/[^/]+\\.ya?ml$/"]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions annotated with a renovate comment in workflows, such as flyctl.",
+      "managerFilePatterns": ["/(^|/)[._]github/(workflows|actions)/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+version: (?<currentValue>\\S+)"
+      ],
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    }
+  ]
+}
