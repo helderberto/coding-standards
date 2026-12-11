@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `check --base <ref>` fails when a branch changes a package's shipped files but its `CHANGELOG.md` lists nothing under `[Unreleased]`, unless the branch releases it. Run it on pull requests, so a merge always has something to release. `release.watch` in `package.json` adds paths outside the package's folder.
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed
