@@ -1,0 +1,35 @@
+{
+  "name": "@helderberto/create",
+  "version": "0.0.0",
+  "description": "pnpm create @helderberto <profile> <name>: start a project from a coding-standards profile",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helderberto/coding-standards.git",
+    "directory": "packages/create"
+  },
+  "bin": {
+    "create": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@helderberto/standards": "workspace:*"
+  },
+  "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
+    "@types/node": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

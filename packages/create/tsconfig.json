@@ -1,0 +1,7 @@
+{
+  "extends": "@helderberto/tsconfig/node-app",
+  "compilerOptions": {
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src"]
+}

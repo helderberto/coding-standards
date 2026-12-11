@@ -324,6 +324,19 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11))
 
+  packages/create:
+    dependencies:
+      '@helderberto/standards':
+        specifier: workspace:*
+        version: link:../standards
+    devDependencies:
+      '@helderberto/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+
   packages/eslint-config:
     dependencies:
       '@eslint-react/eslint-plugin':

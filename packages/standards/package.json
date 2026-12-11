@@ -12,6 +12,12 @@
   "bin": {
     "standards": "./dist/cli.js"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "agents",
     "dist",
