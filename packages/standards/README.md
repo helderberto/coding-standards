@@ -27,4 +27,15 @@ npm run standards -- sync    # write the files
 npm run standards -- check   # exit 1 when one differs
 ```
 
-Templates and shared files keep a leading `_` instead of `.`, because npm drops `.npmrc` and renames `.gitignore` when it packs.
+## Change a template
+
+Templates live in [`templates/`](./templates/). A file or folder named with a leading `_` becomes a dotfile, because npm drops `.npmrc` and renames `.gitignore` when it packs.
+
+`{{name}}` and the package manager placeholders are filled in when a project is created. A line holding only a placeholder that fills to nothing is dropped.
+
+CI keeps the templates working:
+
+- The `templates` job creates a project from every Node profile, with pnpm and with npm. It installs the shared packages built from the same commit, then runs that project's checks. A rule change that breaks a template fails in the same pull request.
+- The `templates-go` job does the same for Go, against the `go/` module in the same commit.
+
+Projects that already exist keep their copy of a template. Anything every project should get later belongs in `sync`, a shared config or `agents/`, not in a template.

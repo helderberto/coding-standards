@@ -1,6 +1,8 @@
 # Creating projects
 
-Start every new project with one command. It writes a project that already follows these standards, with passing tests and CI, then keeps its shared files in step for as long as it lives.
+Start every new project with one command. It writes a project that already follows these standards, with passing tests and CI.
+
+The project then keeps its shared files in step for as long as it lives.
 
 ## Start a project
 
@@ -11,7 +13,7 @@ pnpm create @helderberto
 Or with npm:
 
 ```sh
-npm init @helderberto
+npm create @helderberto
 ```
 
 The command asks for:
@@ -56,7 +58,7 @@ Every project starts with:
 - A test that passes, beside the code it tests.
 - `AGENTS.md`, built from the profile's rules in [`agents/`](../agents/), so any coding agent follows them.
 - CI on GitHub Actions, and Dependabot for packages and actions.
-- `.editorconfig`, `.gitattributes` and `.npmrc`, which `sync` keeps up to date. See [Keep a project in step](#keep-a-project-in-step).
+- `.editorconfig`, `.gitattributes` and `.npmrc`, owned by this repo. The `sync` command rewrites them when they change here. See [Keep a project in step](#keep-a-project-in-step).
 
 ### CI
 
@@ -83,13 +85,13 @@ src/
 
 The contract is the single source of truth. [oRPC](https://orpc.unnoq.com) routes and validates each request from it, and serves its OpenAPI document at `/v1/openapi.json`. The API is plain REST: `GET /v1/greetings/Ada` returns JSON.
 
-Within a version, change the API only by adding to it. A breaking change goes in `contract/v2`, served beside `v1`.
-
-The server logs JSON with a request ID, reads `PORT`, `LOG_LEVEL` and `SHUTDOWN_TIMEOUT_MS` from the environment, logs a crash before it exits, and shuts down cleanly on `SIGTERM`. [`agents/node-service.md`](../agents/node-service.md) has the rules for growing it.
+Within a version, change the API only by adding to it. A breaking change goes in `contract/v2`, served beside `v1`. [`agents/node-service.md`](../agents/node-service.md) has the rest of the rules.
 
 ## Release
 
-Say yes to the release question, and the project gets `release.yml`. On every push to `main` it runs CI, then releases when `CHANGELOG.md` lists entries under `[Unreleased]`: it bumps the version, tags it and creates the GitHub release. [`@helderberto/release`](../packages/release) does the work.
+Say yes to the release question, and the project gets `release.yml`. On every push to `main` it runs CI, then releases when `CHANGELOG.md` lists entries under `[Unreleased]`.
+
+A release bumps the version, tags it and creates the GitHub release. [`@helderberto/release`](../packages/release) does the work.
 
 Before the first release:
 
@@ -97,7 +99,21 @@ Before the first release:
 2. Run `release draft` to write the changelog from your commits, then edit it.
 3. To publish to npm, publish the package once by hand, add this workflow as its trusted publisher on npmjs.com, and set the repository variable `NPM_PUBLISH` to `true`.
 
-To add the workflow to a project later, copy [`templates/release/`](../packages/standards/templates/release/) and replace `{{run}}`, `{{install}}`, `{{pm}}` and `{{pnpmSetup}}` with what your package manager uses. Go has no release workflow yet.
+<details>
+<summary>Add the release workflow to an existing project</summary>
+
+Copy [`templates/release/`](../packages/standards/templates/release/) into the project. Then replace each placeholder with what your package manager uses:
+
+| Placeholder     | pnpm                                       | npm             |
+| --------------- | ------------------------------------------ | --------------- |
+| `{{run}}`       | `pnpm`                                     | `npm run`       |
+| `{{install}}`   | `pnpm install --frozen-lockfile`           | `npm ci`        |
+| `{{pm}}`        | `pnpm`                                     | `npm`           |
+| `{{pnpmSetup}}` | the `pnpm/action-setup` step from `ci.yml` | delete the line |
+
+Go has no release workflow yet.
+
+</details>
 
 ## Keep a project in step
 
@@ -111,13 +127,4 @@ npm run standards -- check   # exit 1 when one differs
 
 Edit those files here, in [`packages/standards/files/`](../packages/standards/files/), never in a project. Go projects run `go tool standards sync` instead; see the [Go README](../go/README.md).
 
-## Change a template
-
-Templates live in [`packages/standards/templates/`](../packages/standards/templates/). A file or folder named with a leading `_` becomes a dotfile, because npm drops `.npmrc` and renames `.gitignore` when it packs. `{{name}}` and the package manager placeholders are filled in when a project is created.
-
-CI keeps the templates working:
-
-- The `templates` job creates a project from every Node profile, with pnpm and with npm, installs the shared packages built from the same commit, and runs that project's checks. A rule change that breaks a template fails in the same pull request.
-- The `templates-go` job does the same for Go, against the `go/` module in the same commit.
-
-Projects that already exist keep their copy of a template. Anything every project should get later belongs in `sync`, a shared config or `agents/`, not in a template.
+To change a template itself, see [Change a template](../packages/standards/README.md#change-a-template).
