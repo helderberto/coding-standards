@@ -9,6 +9,7 @@ import tseslint from 'typescript-eslint';
 
 import { maxParams } from './max-params.ts';
 import { noRenderHelpers } from './no-render-helpers.ts';
+import { propsInterface } from './props-interface.ts';
 import {
   NO_ENUMS,
   NO_EXPORT_ALL,
@@ -45,7 +46,13 @@ export const base = ({ extensions, globals }: BaseOptions) =>
       languageOptions: { globals },
       plugins: {
         'import-x': importX,
-        helderberto: { rules: { 'max-params': maxParams, 'no-render-helpers': noRenderHelpers } },
+        helderberto: {
+          rules: {
+            'max-params': maxParams,
+            'no-render-helpers': noRenderHelpers,
+            'props-interface': propsInterface,
+          },
+        },
       },
       settings: {
         'import-x/extensions': MODULE_EXTENSIONS,

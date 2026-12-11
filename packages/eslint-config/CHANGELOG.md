@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `react-app` and `react-library` require a named props type in `.tsx` files (`helderberto/props-interface`): a component's props declare an interface, such as `ListProps`, instead of an inline object type like `Readonly<{ filter?: Filter }>`.
+
 ## [0.7.0] - 2026-12-11
 
 ### Added

@@ -34,6 +34,7 @@ export const react = defineConfig(
   { rules: Object.fromEntries(duplicateHookRules) },
   jsxA11y.configs.recommended,
   { ignores: TEST_FILES, rules: { 'helderberto/no-render-helpers': 'error' } },
+  { files: ['**/*.tsx'], rules: { 'helderberto/props-interface': 'error' } },
   {
     rules: {
       '@eslint-react/dom-no-missing-button-type': 'error',
