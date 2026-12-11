@@ -42,6 +42,16 @@ describe('main', () => {
     expect(lines).toEqual(['Created widget', 'cd widget', 'git init', 'pnpm install']);
   });
 
+  it('creates on npm when asked', async () => {
+    expect(await run(['create', 'ts-library', 'widget', '--pm', 'npm'])).toBe(EXIT.ok);
+    expect(lines).toEqual(['Created widget', 'cd widget', 'git init', 'npm install']);
+  });
+
+  it('refuses a package manager it does not know', async () => {
+    expect(await run(['create', 'ts-library', 'widget', '--pm', 'yarn'])).toBe(EXIT.error);
+    expect(lines).toEqual(['yarn: unknown package manager, pick one of pnpm, npm']);
+  });
+
   it('prints the Go next steps', async () => {
     expect(await run(['create', 'go', 'github.com/acme/tool'])).toBe(EXIT.ok);
     expect(lines).toEqual([

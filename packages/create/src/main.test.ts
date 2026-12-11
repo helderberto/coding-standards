@@ -1,4 +1,4 @@
-import { access, mkdtemp, rm } from 'node:fs/promises';
+import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -12,6 +12,9 @@ interface Answers {
   readonly name?: string | null;
   readonly setup?: boolean | null;
   readonly release?: boolean | null;
+  readonly pm?: 'pnpm' | 'npm' | null;
+  readonly description?: string | null;
+  readonly repository?: string | null;
 }
 
 let cwd = '';
@@ -29,6 +32,18 @@ function fakeUi(answers: Answers = {}): Ui {
     askName: async () => {
       asked.push('name');
       return answers.name ?? null;
+    },
+    pickManager: async () => {
+      asked.push('pm');
+      return answers.pm === undefined ? 'pnpm' : answers.pm;
+    },
+    askDescription: async () => {
+      asked.push('description');
+      return answers.description === undefined ? '' : answers.description;
+    },
+    askRepository: async () => {
+      asked.push('repository');
+      return answers.repository === undefined ? '' : answers.repository;
     },
     confirmRelease: async () => {
       asked.push('release');
@@ -71,7 +86,7 @@ describe('main', () => {
     const ui = fakeUi({ setup: true });
 
     expect(await main({ argv: ['ts-library', 'widget'], cwd, ui, exec })).toBe(0);
-    expect(asked).toEqual(['release']);
+    expect(asked).toEqual(['pm', 'description', 'repository', 'release']);
     expect(await exists(join(cwd, 'widget', 'package.json'))).toBe(true);
     expect(ran.map(({ command, args }) => [command, ...args].join(' '))).toEqual([
       'git init',
@@ -85,7 +100,7 @@ describe('main', () => {
     const ui = fakeUi({ profile: 'react-app', name: 'web', setup: false });
 
     expect(await main({ argv: [], cwd, ui, exec })).toBe(0);
-    expect(asked).toEqual(['profile', 'name', 'release']);
+    expect(asked).toEqual(['profile', 'name', 'pm', 'description', 'repository', 'release']);
     expect(await exists(join(cwd, 'web', 'index.html'))).toBe(true);
   });
 
@@ -94,8 +109,32 @@ describe('main', () => {
 
     await main({ argv: ['ts-library', 'widget'], cwd, ui, exec });
 
-    expect(asked).toEqual(['release']);
+    expect(asked).toEqual(['pm', 'description', 'repository', 'release']);
     expect(await exists(join(cwd, 'widget', '.github', 'workflows', 'release.yml'))).toBe(true);
+  });
+
+  it('writes the package manager, description and repository it is given', async () => {
+    const ui = fakeUi({
+      pm: 'npm',
+      description: 'Widgets',
+      repository: 'acme/widget',
+      setup: true,
+    });
+
+    await main({ argv: ['ts-library', 'widget'], cwd, ui, exec });
+    const manifest: unknown = JSON.parse(
+      await readFile(join(cwd, 'widget', 'package.json'), 'utf8'),
+    );
+
+    expect(manifest).toMatchObject({
+      description: 'Widgets',
+      repository: { url: 'git+https://github.com/acme/widget.git' },
+    });
+    expect(await exists(join(cwd, 'widget', 'pnpm-workspace.yaml'))).toBe(false);
+    expect(ran.map(({ command, args }) => [command, ...args].join(' '))).toEqual([
+      'git init',
+      'npm install',
+    ]);
   });
 
   it('does not offer a release to a profile without one', async () => {

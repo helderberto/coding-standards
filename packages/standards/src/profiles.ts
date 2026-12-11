@@ -11,7 +11,7 @@ interface Profile {
 }
 
 // lefthook installs its hooks on install, so the folder must be a git repository first.
-const NODE_STEPS = ['git init', 'pnpm install'];
+const NODE_STEPS = ['git init', '{{pm}} install'];
 const GO_STEPS = [
   'git init',
   'go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest',

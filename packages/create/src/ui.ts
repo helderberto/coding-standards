@@ -4,9 +4,12 @@ import { basename, join } from 'node:path';
 import { cancel, confirm, intro, note, outro, select, spinner, text } from '@clack/prompts';
 import chalk from 'chalk';
 
-import { PROFILES } from '@helderberto/standards';
+import { PACKAGE_MANAGERS, PROFILES } from '@helderberto/standards';
+import type { PackageManager } from '@helderberto/standards';
 
 import type { Ui } from './main.ts';
+
+const OWNER_REPO = /^[\w.-]+\/[\w.-]+$/;
 
 // clack answers a cancelled prompt with a symbol.
 function orNull<T>(value: T | symbol): Exclude<T, symbol> | null {
@@ -42,6 +45,26 @@ export function clackUi(cwd: string): Ui {
           message: 'Project name',
           placeholder: 'my-app, @scope/my-lib or a Go module path',
           validate: (value) => nameProblem({ cwd, value }),
+        }),
+      ),
+    pickManager: async () =>
+      orNull(
+        await select<PackageManager>({
+          message: 'Package manager',
+          options: PACKAGE_MANAGERS.map((manager) => ({ value: manager, label: manager })),
+        }),
+      ),
+    askDescription: async () =>
+      orNull(
+        await text({ message: 'Description', placeholder: 'One line on what it does (optional)' }),
+      ),
+    askRepository: async () =>
+      orNull(
+        await text({
+          message: 'GitHub repository',
+          placeholder: 'owner/repo (optional, needed to release)',
+          validate: (value) =>
+            !value || OWNER_REPO.test(value) ? undefined : 'Write it as owner/repo',
         }),
       ),
     confirmRelease: async () =>

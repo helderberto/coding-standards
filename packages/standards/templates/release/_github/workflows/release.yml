@@ -35,17 +35,17 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      # {{pnpmSetup}}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .tool-versions
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: {{pm}}
+      - run: {{install}}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - id: cut
-        run: pnpm release cut
+        run: {{run}} release cut
       # A push with the workflow's token starts no new run, so the release commit can't loop.
       - if: steps.cut.outputs.releases != '[]'
         # Atomic: a rejected main push must not leave a tag behind.
@@ -65,4 +65,4 @@ jobs:
       # Off until the repository variable NPM_PUBLISH is "true" and npm trusts this workflow.
       # Skips versions already on npm, so a run retries an earlier failed publish.
       - if: vars.NPM_PUBLISH == 'true'
-        run: pnpm release publish || (sleep 30 && pnpm release publish)
+        run: {{run}} release publish || (sleep 30 && {{run}} release publish)

@@ -1,14 +1,21 @@
 import { basename } from 'node:path';
 
-import { create } from './create.ts';
+import { create, nextSteps } from './create.ts';
+import { PACKAGE_MANAGERS, isPackageManager } from './manager.ts';
+import type { PackageManager } from './manager.ts';
 import { drift, sync } from './owned.ts';
 import { PROFILES } from './profiles.ts';
+
+const PM_FLAG = '--pm';
+const DEFAULT_MANAGER: PackageManager = 'pnpm';
+const CREATE_ARGS = 2;
+const CREATE_ARGS_WITH_PM = 4;
 
 export const EXIT = { ok: 0, drift: 1, error: 1, usage: 2 } as const;
 
 const USAGE = [
   'Usage: standards <command>',
-  `  create <profile> <name>  start a project; profiles: ${Object.keys(PROFILES).join(', ')}`,
+  `  create <profile> <name> [--pm pnpm|npm]  start a project; profiles: ${Object.keys(PROFILES).join(', ')}`,
   '  profiles                 what each profile is for, to pick one',
   '  sync                     write the shared files',
   '  check                    fail when a shared file differs',
@@ -20,19 +27,22 @@ interface MainOptions {
   readonly log: (line: string) => void;
 }
 
-async function runCreate({
-  root,
-  log,
-  profile,
-  name,
-}: MainOptions & { profile: string; name: string }) {
-  await create({ cwd: root, profile, name });
+function managerOf(flags: readonly string[]): PackageManager {
+  const value = flags[flags.indexOf(PM_FLAG) + 1] ?? DEFAULT_MANAGER;
+  if (!isPackageManager(value)) {
+    throw new Error(
+      `${value}: unknown package manager, pick one of ${PACKAGE_MANAGERS.join(', ')}`,
+    );
+  }
+  return value;
+}
+
+async function runCreate({ root, log, args }: MainOptions & { args: readonly string[] }) {
+  const [profile = '', name = '', ...flags] = args;
+  const pm = flags.includes(PM_FLAG) ? managerOf(flags) : DEFAULT_MANAGER;
+  await create({ cwd: root, profile, name, pm });
   const folder = basename(name);
-  for (const line of [
-    `Created ${folder}`,
-    `cd ${folder}`,
-    ...(PROFILES[profile]?.nextSteps ?? []),
-  ]) {
+  for (const line of [`Created ${folder}`, `cd ${folder}`, ...nextSteps({ profile, pm })]) {
     log(line);
   }
   return EXIT.ok;
@@ -69,9 +79,9 @@ function runProfiles({ log }: MainOptions) {
 
 async function dispatch(options: MainOptions): Promise<number | null> {
   const [command, ...rest] = options.argv;
-  if (command === 'create' && rest.length === 2) {
-    const [profile = '', name = ''] = rest;
-    return runCreate({ ...options, profile, name });
+  const withPm = rest.length === CREATE_ARGS_WITH_PM && rest[2] === PM_FLAG;
+  if (command === 'create' && (rest.length === CREATE_ARGS || withPm)) {
+    return runCreate({ ...options, args: rest });
   }
   if (rest.length > 0) {
     return null;

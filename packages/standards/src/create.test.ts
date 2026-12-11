@@ -72,6 +72,47 @@ describe('create', () => {
     expect(goAgents).not.toContain('## Conventions');
   });
 
+  it('uses pnpm by default', async () => {
+    const dir = await create({ cwd, profile: 'react-app', name: 'web', release: true });
+    const ci = await readFile(join(dir, '.github/workflows/ci.yml'), 'utf8');
+    const manifest: unknown = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
+
+    expect(await filesIn(dir)).toContain('pnpm-workspace.yaml');
+    expect(ci).toContain('pnpm install --frozen-lockfile');
+    expect(ci).toMatch(/^ {6}- uses: pnpm\/action-setup@/m);
+    expect(manifest).toMatchObject({ packageManager: expect.stringMatching(/^pnpm@/) });
+  });
+
+  it.each(['node-app', 'ts-library', 'react-library', 'react-app'])(
+    'starts a %s project on npm with no trace of pnpm',
+    async (profile) => {
+      const dir = await create({ cwd, profile, name: 'web', release: true, pm: 'npm' });
+      const files = (await filesIn(dir)).filter((file) => file !== 'AGENTS.md');
+      const contents = await Promise.all(files.map((file) => readFile(join(dir, file), 'utf8')));
+
+      expect(files.filter((file) => file.includes('pnpm'))).toEqual([]);
+      expect(files.filter((_, index) => contents[index]?.includes('pnpm'))).toEqual([]);
+      expect(await readFile(join(dir, '.github/workflows/ci.yml'), 'utf8')).toContain('npm ci');
+    },
+  );
+
+  it('fills in the repository and the description', async () => {
+    const dir = await create({
+      cwd,
+      profile: 'ts-library',
+      name: 'widget',
+      repository: 'acme/widget',
+      description: 'Widgets for everyone',
+    });
+    const manifest: unknown = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
+
+    expect(manifest).toMatchObject({
+      description: 'Widgets for everyone',
+      repository: { type: 'git', url: 'git+https://github.com/acme/widget.git' },
+    });
+    expect(await readFile(join(dir, 'README.md'), 'utf8')).toContain('Widgets for everyone');
+  });
+
   it('adds the release workflow only when asked', async () => {
     const plain = await create({ cwd, profile: 'ts-library', name: 'plain' });
     const released = await create({ cwd, profile: 'ts-library', name: 'released', release: true });
