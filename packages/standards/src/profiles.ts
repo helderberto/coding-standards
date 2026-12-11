@@ -8,8 +8,10 @@ interface Profile {
   readonly nextSteps: readonly string[];
 }
 
-const NODE_STEPS = ['pnpm install'];
+// lefthook installs its hooks on install, so the folder must be a git repository first.
+const NODE_STEPS = ['git init', 'pnpm install'];
 const GO_STEPS = [
+  'git init',
   'go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest',
   'go tool standards sync',
   'go mod tidy',

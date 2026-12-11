@@ -39,7 +39,7 @@ describe('main', () => {
 
   it('creates a project and prints the next steps', async () => {
     expect(await run(['create', 'ts-library', 'widget'])).toBe(EXIT.ok);
-    expect(lines).toEqual(['Created widget', 'cd widget', 'pnpm install']);
+    expect(lines).toEqual(['Created widget', 'cd widget', 'git init', 'pnpm install']);
   });
 
   it('prints the Go next steps', async () => {
@@ -47,6 +47,7 @@ describe('main', () => {
     expect(lines).toEqual([
       'Created tool',
       'cd tool',
+      'git init',
       'go get -tool github.com/helderberto/coding-standards/go/cmd/standards@latest',
       'go tool standards sync',
       'go mod tidy',
