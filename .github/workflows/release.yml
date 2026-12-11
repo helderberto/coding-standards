@@ -50,12 +50,17 @@ jobs:
       # Runs every time and skips versions already on npm, so a run retries any earlier failed publish.
       # One retry covers transient registry errors, such as the provenance log's 500s.
       - run: pnpm release publish || (sleep 30 && pnpm release publish)
-      - if: steps.cut.outputs.releases != '[]'
-        env:
+      # Creates any missing GitHub release for a published version, so a retried run catches up too.
+      - env:
           GH_TOKEN: ${{ github.token }}
-          RELEASES: ${{ steps.cut.outputs.releases }}
         run: |
-          jq -c '.[]' <<< "$RELEASES" | while read -r release; do
-            tag=$(jq -r '.tag' <<< "$release")
-            gh release create "$tag" --title "$tag" --notes-file "$(jq -r '.notesFile' <<< "$release")" --verify-tag
+          for pkg in packages/*/package.json; do
+            if [ "$(jq -r '.private // false' "$pkg")" = true ]; then continue; fi
+            version=$(jq -r .version "$pkg")
+            tag="$(jq -r .name "$pkg")@$version"
+            if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then continue; fi
+            if gh release view "$tag" >/dev/null 2>&1; then continue; fi
+            awk -v v="[$version]" 'index($0, "## " v) == 1 { f = 1; next } /^## \[/ { f = 0 } f' \
+              "$(dirname "$pkg")/CHANGELOG.md" > notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --verify-tag
           done
