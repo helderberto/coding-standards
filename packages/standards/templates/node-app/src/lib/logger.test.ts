@@ -1,4 +1,4 @@
-import { createLogger } from '#/logger.ts';
+import { createLogger } from '#/lib/logger.ts';
 
 describe('createLogger', () => {
   it('drops lines below its level', () => {

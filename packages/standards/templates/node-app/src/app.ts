@@ -2,14 +2,14 @@ import express from 'express';
 import type { Router } from 'express';
 import helmet from 'helmet';
 
-import { errorHandler } from '#/error-handler.ts';
-import { requestLogger } from '#/logger.ts';
-import type { Logger } from '#/logger.ts';
+import { v1 } from '#/http/v1/index.ts';
+import { errorHandler } from '#/lib/error-handler.ts';
+import { requestLogger } from '#/lib/logger.ts';
+import type { Logger } from '#/lib/logger.ts';
 
 export const HEALTH_PATH = '/health';
 export const NOT_FOUND_BODY = { error: 'not_found' } as const;
 
-const MAX_BODY = '100kb';
 const STATUS_NOT_FOUND = 404;
 
 interface AppOptions {
@@ -21,10 +21,10 @@ export function createApp({ logger, routes }: AppOptions) {
   const app = express();
   app.use(helmet());
   app.use(requestLogger(logger));
-  app.use(express.json({ limit: MAX_BODY }));
   app.get(HEALTH_PATH, (_req, res) => {
     res.json({ status: 'ok' });
   });
+  app.use(v1());
   if (routes) {
     app.use(routes);
   }

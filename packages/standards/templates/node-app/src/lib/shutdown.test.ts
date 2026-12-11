@@ -1,5 +1,5 @@
-import { createLogger } from '#/logger.ts';
-import { createShutdown } from '#/shutdown.ts';
+import { createLogger } from '#/lib/logger.ts';
+import { createShutdown } from '#/lib/shutdown.ts';
 
 const logger = createLogger({ destination: { write: () => undefined } });
 const TIMEOUT_MS = 10;

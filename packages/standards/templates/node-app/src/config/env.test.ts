@@ -1,4 +1,4 @@
-import { parseEnv } from '#/env.ts';
+import { parseEnv } from '#/config/env.ts';
 
 describe('parseEnv', () => {
   it('falls back to defaults', () => {

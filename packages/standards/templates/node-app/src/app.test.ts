@@ -2,8 +2,8 @@ import { Router } from 'express';
 import request from 'supertest';
 
 import { HEALTH_PATH, NOT_FOUND_BODY, createApp } from '#/app.ts';
-import { INTERNAL_ERROR_BODY } from '#/error-handler.ts';
-import { createLogger } from '#/logger.ts';
+import { INTERNAL_ERROR_BODY } from '#/lib/error-handler.ts';
+import { createLogger } from '#/lib/logger.ts';
 
 function appWith(routes?: Router) {
   const lines: string[] = [];
@@ -38,13 +38,28 @@ describe('createApp', () => {
     expect(response.body).toEqual(NOT_FOUND_BODY);
   });
 
-  it('answers 400 for a body that is not JSON', async () => {
-    const response = await request(appWith().app)
-      .post(HEALTH_PATH)
-      .set('content-type', 'application/json')
-      .send('{');
+  it('answers a versioned API route from the contract', async () => {
+    const response = await request(appWith().app).get('/v1/greetings/Ada');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ message: 'Hello, Ada' });
+  });
+
+  it('answers 400 when the input breaks the contract', async () => {
+    const response = await request(appWith().app).get(`/v1/greetings/${'a'.repeat(101)}`);
 
     expect(response.status).toBe(400);
+  });
+
+  it('serves the OpenAPI document of each version', async () => {
+    const response = await request(appWith().app).get('/v1/openapi.json');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      openapi: expect.stringMatching(/^3\./),
+      info: { version: 'v1' },
+      paths: { '/greetings/{name}': { get: expect.any(Object) } },
+    });
   });
 
   it('hides a thrown error from the response and logs it', async () => {

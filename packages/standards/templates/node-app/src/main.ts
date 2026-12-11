@@ -1,7 +1,7 @@
 import { createApp } from '#/app.ts';
-import { parseEnv } from '#/env.ts';
-import { createLogger } from '#/logger.ts';
-import { createShutdown } from '#/shutdown.ts';
+import { parseEnv } from '#/config/env.ts';
+import { createLogger } from '#/lib/logger.ts';
+import { createShutdown } from '#/lib/shutdown.ts';
 
 const REQUEST_TIMEOUT_MS = 30_000;
 // Longer than the 60 s idle timeout most load balancers use, so they never reuse a socket Node just closed.

@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
-import type { Logger } from '#/logger.ts';
+import type { Logger } from '#/lib/logger.ts';
 
 const EXIT = { ok: 0, failed: 1 } as const;
 
