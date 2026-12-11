@@ -7,6 +7,7 @@ ESLint and Prettier enforce most of the style: braces, two parameters at most, f
 - Change only what the task needs. Match the existing style.
 - No comments, except a short one for a non-obvious why.
 - Use `unknown` and narrow it.
+- When types make a file large, move them to a `types.ts` in the module folder and import them from there.
 - Name every magic string and number with a constant that says what it means. Use an `as const` object for a set of values, and derive its union with `(typeof X)[keyof typeof X]`. Literals stay only where the value is self-evident: `0`, `1`, `-1`, an index or a percentage of `100`.
 
   ```ts
