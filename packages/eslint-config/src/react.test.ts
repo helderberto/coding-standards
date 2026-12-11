@@ -33,11 +33,6 @@ describe.each([
       'testing-library/prefer-user-event-setup',
     ],
     [
-      'a Playwright spec with a CSS locator',
-      'react/e2e/raw-locator.spec.ts',
-      'playwright/no-raw-locators',
-    ],
-    [
       'a Playwright spec locating by role attribute',
       'react/e2e/role-attribute.spec.ts',
       'playwright/prefer-native-locators',
@@ -68,6 +63,7 @@ describe.each([
     ['a test querying by role through screen', 'react/role-query.test.tsx'],
     ['a test clicking through userEvent.setup', 'react/user-event-setup.test.tsx'],
     ['a Playwright spec querying through page', 'react/e2e/home.spec.ts'],
+    ['a Playwright spec reading the document head', 'react/e2e/head.spec.ts'],
     ['a library render prop passed inline', 'react/inline-render-prop.tsx'],
     ['a test with a render helper', 'react/render-helper.test.tsx'],
   ])('passes lint on %s', async (_case, file) => {

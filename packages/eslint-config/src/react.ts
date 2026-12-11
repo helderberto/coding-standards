@@ -49,7 +49,6 @@ export const react = defineConfig(
     files: E2E_FILES,
     rules: {
       'playwright/no-get-by-title': 'error',
-      'playwright/no-raw-locators': 'error',
       'playwright/prefer-native-locators': 'error',
     },
   },
