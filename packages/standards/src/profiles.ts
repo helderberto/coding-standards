@@ -22,7 +22,14 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     pickWhen:
       'a backend whose types the frontend shares, an LLM app, an MCP server, or repo scripts',
     notFor: 'code other projects install (ts-library), or a service that ships as one binary (go)',
-    stack: ['Node runs TypeScript with no build', 'node:http', ...NODE_TOOLS],
+    stack: [
+      'Node runs TypeScript with no build',
+      'Express 5',
+      'pino',
+      'zod',
+      'helmet',
+      ...NODE_TOOLS,
+    ],
     templates: ['node', 'node-app'],
     agents: ['general', 'node-app', 'node-service'],
     nextSteps: NODE_STEPS,

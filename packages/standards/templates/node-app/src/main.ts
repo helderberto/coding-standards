@@ -1,12 +1,31 @@
-import { createApp } from '#/server.ts';
+import { createApp } from '#/app.ts';
+import { parseEnv } from '#/env.ts';
+import { createLogger } from '#/logger.ts';
+import { createShutdown } from '#/shutdown.ts';
 
-const DEFAULT_PORT = 3000;
-const SHUTDOWN_TIMEOUT_MS = 10_000;
+const REQUEST_TIMEOUT_MS = 30_000;
 
-const server = createApp();
-server.listen(Number(process.env['PORT'] ?? DEFAULT_PORT));
+const env = parseEnv(process.env);
+const logger = createLogger();
 
-process.once('SIGTERM', () => {
-  setTimeout(() => process.exit(1), SHUTDOWN_TIMEOUT_MS).unref();
-  server.close(() => process.exit(0));
+const server = createApp({ logger }).listen(env.PORT, (error) => {
+  if (error) {
+    logger.error({ err: error }, 'failed to listen');
+    process.exit(1);
+  }
+  logger.info(`listening on port ${env.PORT}`);
+});
+server.requestTimeout = REQUEST_TIMEOUT_MS;
+
+const shutDown = createShutdown({ server, logger, timeoutMs: env.SHUTDOWN_TIMEOUT_MS });
+
+async function exitOn(signal: string) {
+  process.exit(await shutDown(signal));
+}
+
+process.once('SIGTERM', (signal) => {
+  void exitOn(signal);
+});
+process.once('SIGINT', (signal) => {
+  void exitOn(signal);
 });
