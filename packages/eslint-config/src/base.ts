@@ -22,7 +22,7 @@ export const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
 // Playwright and Cypress specs query through `page` or `cy`, and run outside Vitest.
 export const E2E_FILES = ['**/e2e/**', '**/playwright/**', '**/cypress/**'];
 // Tools such as ESLint, Vite and Vitest read a config file's default export.
-const CONFIG_FILES = ['**/*.config.*'];
+export const CONFIG_FILES = ['**/*.config.*'];
 const MODULE_EXTENSIONS = ['.ts', '.tsx', '.cts', '.mts', '.js', '.jsx', '.cjs', '.mjs'];
 
 // A bundler resolves relative imports without an extension; other files, such as CSS, keep theirs.
@@ -68,6 +68,9 @@ export const base = ({ extensions, globals }: BaseOptions) =>
           NO_LET,
           NO_PUSH,
         ],
+        'no-eval': 'error',
+        'no-implied-eval': 'error',
+        'no-new-func': 'error',
         'prefer-const': 'error',
       },
     },

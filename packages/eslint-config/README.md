@@ -13,6 +13,11 @@ Every preset turns on:
 - no enums, `export *`, `../` imports, `let` or `.push`; tests may use `let` and `.push`
 - `@vitest/eslint-plugin`'s recommended rules in tests, outside `e2e`, `playwright` and `cypress` folders
 - no `vi.stubGlobal('fetch')` or `vi.spyOn(globalThis, 'fetch')` in tests: mock HTTP with MSW
+- no `eval`, implied `eval` or `new Function`, and a rethrow keeps the caught error as `cause`
+
+The `node-app` and `node-bundled-app` presets also check promises with type information: `no-floating-promises`, `no-misused-promises`, `await-thenable`, `only-throw-error` and `return-await` in `try`/`catch`. They read each file's `tsconfig.json` through typescript-eslint's project service, so every TypeScript file but config files must belong to one, tests and scripts included.
+
+The React presets also require a `type` on every `<button>`, `rel="noreferrer"` on `target="_blank"` links, and context values and default props that keep their identity between renders.
 
 Prettier's config comes last, so ESLint reports no formatting.
 

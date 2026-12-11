@@ -37,6 +37,9 @@ describe.each(PRESETS)('%s preset', (_name, preset) => {
     ['an arrow taking three parameters', 'shared/many-params-arrow.ts', 'helderberto/max-params'],
     ['a method taking three parameters', 'shared/many-params-method.ts', 'helderberto/max-params'],
     ['a focused test', 'shared/focused.test.ts', 'vitest/no-focused-tests'],
+    ['an eval', 'shared/eval.ts', 'no-eval'],
+    ['a new Function', 'shared/new-function.ts', 'no-new-func'],
+    ['a rethrow that drops the caught error', 'shared/lost-cause.ts', 'preserve-caught-error'],
     ['a test stubbing fetch', 'shared/stub-fetch.test.ts', 'no-restricted-syntax'],
     ['a test spying on fetch', 'shared/spy-fetch.test.ts', 'no-restricted-syntax'],
   ])('fails lint on %s', async (_case, file, ruleId) => {
@@ -45,6 +48,7 @@ describe.each(PRESETS)('%s preset', (_name, preset) => {
 
   it.each([
     ['clean code', 'shared/clean.ts'],
+    ['a rethrow keeping the caught error as cause', 'shared/kept-cause.ts'],
     ['a callback, a `this` parameter and an options object', 'shared/library-callback.ts'],
     ['a default export in a config file', 'shared/tool.config.ts'],
     ['a let and a push in a test', 'shared/accumulate.test.ts'],
