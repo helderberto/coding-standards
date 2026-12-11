@@ -59,11 +59,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node "$GITHUB_WORKSPACE/packages/standards/dist/cli.js" create ${{ matrix.profile }} generated
         working-directory: ${{ runner.temp }}
+      # The shared packages as this commit builds them, so a rule change that breaks a template fails here.
+      - run: pnpm -r --filter './packages/*' exec pnpm pack --pack-destination "$RUNNER_TEMP/packs"
       - name: Check the generated project
         working-directory: ${{ runner.temp }}/generated
         run: |
           git init --quiet
-          pnpm install
+          for name in $(jq -r '(.dependencies // {}) + (.devDependencies // {}) | keys[] | select(startswith("@helderberto/"))' package.json); do
+            ls "$RUNNER_TEMP"/packs/helderberto-"${name#@helderberto/}"-[0-9]*.tgz
+          done | xargs pnpm add -D
           pnpm typecheck
           pnpm lint
           pnpm format:check

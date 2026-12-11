@@ -26,6 +26,12 @@
       "enabled": false
     },
     {
+      "description": "Our shared configs, as soon as they're published, so projects and templates pick up rule changes.",
+      "matchPackageNames": ["@helderberto/**"],
+      "groupName": "helderberto configs",
+      "schedule": ["at any time"]
+    },
+    {
       "description": ".tool-versions and packageManager pin the same pnpm.",
       "matchPackageNames": ["pnpm"],
       "matchUpdateTypes": ["major"],
