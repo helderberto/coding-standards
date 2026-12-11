@@ -21,7 +21,15 @@ Which language fits which kind of project, and why, is in [ADR 0017](./docs/adr/
 
 Each package's README shows its install command and config file.
 
-## Set up a project
+## Start a new project
+
+```sh
+pnpm create @helderberto
+```
+
+It asks what you're building and writes a project that already follows these standards, with passing tests and CI. [Creating projects](./docs/creating-projects.md) covers each profile, what you get and how to keep a project in step.
+
+## Set up a project by hand
 
 Every project installs the shared packages and the tools they configure. The packages declare those tools as peer dependencies, so the project owns their versions:
 

@@ -4,21 +4,14 @@ Start a project from a profile, then keep its shared files in step with [coding-
 
 ## Create
 
+Start a project with [`@helderberto/create`](../create), which asks its questions and calls this package. To create one without prompts, such as in CI:
+
 ```sh
-pnpm dlx @helderberto/standards create <profile> <name>
+pnpm dlx @helderberto/standards create <profile> <name> [--pm pnpm|npm]
+pnpm dlx @helderberto/standards profiles   # what each profile is for
 ```
 
-| Profile         | For                                              |
-| --------------- | ------------------------------------------------ |
-| `node-app`      | a Node API that runs TypeScript itself           |
-| `ts-library`    | a TypeScript library, built with tsdown          |
-| `react-library` | a React component or hook library                |
-| `react-app`     | a React app built with Vite                      |
-| `go`            | a Go CLI or service; `<name>` is the module path |
-
-Not sure which? `pnpm dlx @helderberto/standards profiles` prints what each one is for, when to pick it, what it's not for, and its stack. They're declared in [`src/profiles.ts`](./src/profiles.ts).
-
-`create` writes the folder `<name>` (its last segment), with the presets wired, a passing test, CI, and an `AGENTS.md` built from the profile's rules. It prints the next commands to run.
+[Creating projects](../../docs/creating-projects.md) covers each profile and what you get. Profiles are declared in [`src/profiles.ts`](./src/profiles.ts), templates live in [`templates/`](./templates/).
 
 ## Sync and check
 
