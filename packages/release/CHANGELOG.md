@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-11
+
 ### Fixed
 
 - `check` ignores repo tooling, which a release doesn't ship: dotfiles and `.github/`, lockfiles, `pnpm-workspace.yaml`, `tsconfig*.json`, `lefthook.yml`, `*.config.*` files, `AGENTS.md` and `CLAUDE.md`. A `package.json` change counts only when it touches more than `devDependencies`, `scripts` and `packageManager`. Before, a single-package repo needed a changelog entry for every chore.
@@ -45,7 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `publish` publishes what npm doesn't have yet, through trusted publishing in CI.
 - `publish` hands npm the terminal, so npm can ask for 2FA, and `--otp <code>` passes a one-time password.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.1...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.2...HEAD
+[0.2.2]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.1...@helderberto/release@0.2.2
 [0.2.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.0...@helderberto/release@0.2.1
 [0.2.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.2...@helderberto/release@0.2.0
 [0.1.2]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.1...@helderberto/release@0.1.2
