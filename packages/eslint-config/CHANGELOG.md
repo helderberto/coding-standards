@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
+### Added
+
+- Every preset rejects `eval`, implied `eval` and `new Function`.
+- `node-app` and `node-bundled-app` check promises with type information: `@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable`, `only-throw-error` and `return-await` (`in-try-catch`). Every TypeScript file but config files must belong to a `tsconfig.json`.
+- `react-app` and `react-library` add `@eslint-react/dom-no-missing-button-type`, `dom-no-unsafe-target-blank`, `no-unstable-context-value` and `no-unstable-default-props`.
+
 ## [0.6.1] - 2026-12-11
 
 ### Fixed
@@ -71,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helderberto/max-params` rule: two parameters at most, not counting `this` or inline callbacks.
 - `ts-library` preset: no extensions on relative imports, browser and Node globals.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.1...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.7.0...HEAD
+[0.7.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.1...@helderberto/eslint-config@0.7.0
 [0.6.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.0...@helderberto/eslint-config@0.6.1
 [0.6.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.5.0...@helderberto/eslint-config@0.6.0
 [0.5.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.4.0...@helderberto/eslint-config@0.5.0

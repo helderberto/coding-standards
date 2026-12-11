@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-11
+
+### Fixed
+
+- A single-package repo whose `pnpm-workspace.yaml` holds only settings, with no `packages:`, releases its root package. Before, `cut` and `publish` found no packages and did nothing.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed
@@ -23,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `publish` publishes what npm doesn't have yet, through trusted publishing in CI.
 - `publish` hands npm the terminal, so npm can ask for 2FA, and `--otp <code>` passes a one-time password.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.1...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.2...HEAD
+[0.1.2]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.1...@helderberto/release@0.1.2
 [0.1.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.0...@helderberto/release@0.1.1
 [0.1.0]: https://github.com/helderberto/coding-standards/releases/tag/%40helderberto%2Frelease%400.1.0

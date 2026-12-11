@@ -48,6 +48,19 @@ describe('findPackages', () => {
     });
   });
 
+  it('finds the root package when pnpm-workspace.yaml holds only settings', async () => {
+    await writeJson({ path: 'package.json', value: { name: 'tool', version: '1.0.0' } });
+    await writeFile(
+      join(root, 'pnpm-workspace.yaml'),
+      "savePrefix: ''\nallowBuilds:\n  a: false\n",
+    );
+
+    expect(await findPackages({ root })).toEqual({
+      monorepo: false,
+      packages: [{ name: 'tool', version: '1.0.0', dir: root, path: '.', private: false }],
+    });
+  });
+
   it('finds pnpm workspace packages', async () => {
     await writeJson({ path: 'package.json', value: { name: 'root', private: true } });
     await writeFile(
