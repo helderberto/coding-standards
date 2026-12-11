@@ -35,6 +35,11 @@
   "engines": {
     "node": ">=22"
   },
+  "release": {
+    "watch": [
+      "agents/"
+    ]
+  },
   "publishConfig": {
     "access": "public"
   }
