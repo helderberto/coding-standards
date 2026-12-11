@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A single-package repo whose `pnpm-workspace.yaml` holds only settings, with no `packages:`, releases its root package. Before, `cut` and `publish` found no packages and did nothing.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed

@@ -49,10 +49,10 @@ function pnpmPatterns(yaml: string): string[] {
 
 async function workspacePatterns(root: string): Promise<string[] | null> {
   const pnpmWorkspace = join(root, 'pnpm-workspace.yaml');
-  if (await exists(pnpmWorkspace)) {
-    return pnpmPatterns(await readFile(pnpmWorkspace, 'utf8'));
-  }
-  const patterns = stringList((await readManifest(root))['workspaces']);
+  // pnpm-workspace.yaml may hold only settings, such as savePrefix, in a single-package repo.
+  const patterns = (await exists(pnpmWorkspace))
+    ? pnpmPatterns(await readFile(pnpmWorkspace, 'utf8'))
+    : stringList((await readManifest(root))['workspaces']);
   return patterns.length === 0 ? null : patterns;
 }
 
