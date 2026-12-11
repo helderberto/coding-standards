@@ -1,6 +1,6 @@
 {
   "name": "@helderberto/create",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "pnpm create @helderberto <profile> <name>: start a project from a coding-standards profile",
   "type": "module",
   "license": "MIT",
