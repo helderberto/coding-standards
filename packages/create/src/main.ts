@@ -12,6 +12,7 @@ export interface Ui {
   intro(): void;
   pickProfile(): Promise<string | null>;
   askName(): Promise<string | null>;
+  confirmRelease(): Promise<boolean | null>;
   confirmSetup(): Promise<boolean | null>;
   step<T>(label: string, work: () => Promise<T>): Promise<T>;
   done(lines: readonly string[]): void;
@@ -61,8 +62,9 @@ async function run(options: MainOptions): Promise<number> {
   const profile = profileArg ?? answered(await ui.pickProfile());
   const name = nameArg ?? answered(await ui.askName());
   const folder = basename(name);
+  const release = PROFILES[profile]?.release ? answered(await ui.confirmRelease()) : false;
   const dir = await ui.step(`Creating ${folder} from ${profile}`, () =>
-    create({ cwd, profile, name }),
+    create({ cwd, profile, name, release }),
   );
   const steps = PROFILES[profile]?.nextSteps ?? [];
   const setup = answered(await ui.confirmSetup());

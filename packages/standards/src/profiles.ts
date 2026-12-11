@@ -4,6 +4,8 @@ interface Profile {
   readonly notFor: string;
   readonly stack: readonly string[];
   readonly templates: readonly string[];
+  // The template a release adds, or null when the profile has none yet.
+  readonly release: string | null;
   readonly agents: readonly string[];
   readonly nextSteps: readonly string[];
 }
@@ -34,6 +36,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
       ...NODE_TOOLS,
     ],
     templates: ['node', 'node-app'],
+    release: 'release',
     agents: ['general', 'node-app', 'node-service'],
     nextSteps: NODE_STEPS,
   },
@@ -43,6 +46,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     notFor: 'components or hooks (react-library), or an app nobody installs (node-app)',
     stack: ['tsdown: ESM, CommonJS and types', ...NODE_TOOLS],
     templates: ['node', 'ts-library'],
+    release: 'release',
     agents: ['general', 'ts-library'],
     nextSteps: NODE_STEPS,
   },
@@ -52,6 +56,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     notFor: 'logic with no React (ts-library), or a whole app (react-app)',
     stack: ['React as a peer', 'tsdown', 'Testing Library', 'jsdom', ...NODE_TOOLS],
     templates: ['node', 'react-library'],
+    release: 'release',
     agents: ['general', 'react-library'],
     nextSteps: NODE_STEPS,
   },
@@ -61,6 +66,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     notFor: 'pages that need server rendering or SEO: use a framework such as TanStack Start',
     stack: ['React', 'Vite', 'Testing Library', 'jsdom', ...NODE_TOOLS],
     templates: ['node', 'react-app'],
+    release: 'release',
     agents: ['general', 'react-app'],
     nextSteps: NODE_STEPS,
   },
@@ -70,6 +76,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     notFor: 'a backend whose types a TypeScript frontend shares (node-app)',
     stack: ['Go', 'testify', 'golangci-lint', 'lefthook'],
     templates: ['go'],
+    release: null,
     agents: ['go'],
     nextSteps: GO_STEPS,
   },

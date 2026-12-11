@@ -44,6 +44,13 @@ export function clackUi(cwd: string): Ui {
           validate: (value) => nameProblem({ cwd, value }),
         }),
       ),
+    confirmRelease: async () =>
+      orNull(
+        await confirm({
+          message: 'Add a release workflow? It cuts the changelog, tags and publishes to npm.',
+          initialValue: false,
+        }),
+      ),
     confirmSetup: async () =>
       orNull(await confirm({ message: 'Run git init and install dependencies now?' })),
     step: async (label, work) => {

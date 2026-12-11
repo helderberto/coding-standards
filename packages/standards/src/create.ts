@@ -11,6 +11,7 @@ interface CreateOptions {
   readonly cwd: string;
   readonly profile: string;
   readonly name: string;
+  readonly release?: boolean;
 }
 
 async function copyTemplate({
@@ -48,7 +49,7 @@ async function agentsFile(agents: readonly string[]): Promise<string> {
   return `# AGENTS.md\n\n${sections.map((section) => section.trim()).join('\n\n')}\n`;
 }
 
-export async function create({ cwd, profile, name }: CreateOptions): Promise<string> {
+export async function create({ cwd, profile, name, release }: CreateOptions): Promise<string> {
   const chosen = PROFILES[profile];
   if (!chosen) {
     throw new Error(`${profile}: unknown profile, pick one of ${Object.keys(PROFILES).join(', ')}`);
@@ -62,7 +63,12 @@ export async function create({ cwd, profile, name }: CreateOptions): Promise<str
   if (taken) {
     throw new Error(`${folder}: folder already exists`);
   }
-  for (const template of chosen.templates) {
+  if (release && !chosen.release) {
+    throw new Error(`${profile}: no release workflow yet`);
+  }
+  const templates =
+    release && chosen.release ? [...chosen.templates, chosen.release] : chosen.templates;
+  for (const template of templates) {
     await copyTemplate({ template, dir, name });
   }
   await writeFile(join(dir, 'AGENTS.md'), await agentsFile(chosen.agents));

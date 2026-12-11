@@ -17,7 +17,8 @@
     "release": "release",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": "26.x"
@@ -34,6 +35,7 @@
     "@helderberto/tsconfig": "0.2.0",
     "@helderberto/vite-config": "0.1.1",
     "@helderberto/vitest-config": "0.2.0",
+    "@playwright/test": "1.66.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",

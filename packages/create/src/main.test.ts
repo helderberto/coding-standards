@@ -11,6 +11,7 @@ interface Answers {
   readonly profile?: string | null;
   readonly name?: string | null;
   readonly setup?: boolean | null;
+  readonly release?: boolean | null;
 }
 
 let cwd = '';
@@ -28,6 +29,10 @@ function fakeUi(answers: Answers = {}): Ui {
     askName: async () => {
       asked.push('name');
       return answers.name ?? null;
+    },
+    confirmRelease: async () => {
+      asked.push('release');
+      return answers.release ?? false;
     },
     confirmSetup: async () => answers.setup ?? null,
     step: (_label, work) => work(),
@@ -66,7 +71,7 @@ describe('main', () => {
     const ui = fakeUi({ setup: true });
 
     expect(await main({ argv: ['ts-library', 'widget'], cwd, ui, exec })).toBe(0);
-    expect(asked).toEqual([]);
+    expect(asked).toEqual(['release']);
     expect(await exists(join(cwd, 'widget', 'package.json'))).toBe(true);
     expect(ran.map(({ command, args }) => [command, ...args].join(' '))).toEqual([
       'git init',
@@ -80,8 +85,23 @@ describe('main', () => {
     const ui = fakeUi({ profile: 'react-app', name: 'web', setup: false });
 
     expect(await main({ argv: [], cwd, ui, exec })).toBe(0);
-    expect(asked).toEqual(['profile', 'name']);
+    expect(asked).toEqual(['profile', 'name', 'release']);
     expect(await exists(join(cwd, 'web', 'index.html'))).toBe(true);
+  });
+
+  it('adds the release workflow when asked', async () => {
+    const ui = fakeUi({ release: true, setup: false });
+
+    await main({ argv: ['ts-library', 'widget'], cwd, ui, exec });
+
+    expect(asked).toEqual(['release']);
+    expect(await exists(join(cwd, 'widget', '.github', 'workflows', 'release.yml'))).toBe(true);
+  });
+
+  it('does not offer a release to a profile without one', async () => {
+    await main({ argv: ['go', 'example.com/tool'], cwd, ui: fakeUi({ setup: false }), exec });
+
+    expect(asked).toEqual([]);
   });
 
   it('prints the setup steps when they are declined', async () => {

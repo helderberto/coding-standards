@@ -72,6 +72,20 @@ describe('create', () => {
     expect(goAgents).not.toContain('## Conventions');
   });
 
+  it('adds the release workflow only when asked', async () => {
+    const plain = await create({ cwd, profile: 'ts-library', name: 'plain' });
+    const released = await create({ cwd, profile: 'ts-library', name: 'released', release: true });
+
+    expect(await filesIn(plain)).not.toContain('.github/workflows/release.yml');
+    expect(await filesIn(released)).toContain('.github/workflows/release.yml');
+  });
+
+  it('refuses a release for a profile that has none', async () => {
+    await expect(create({ cwd, profile: 'go', name: 'tool', release: true })).rejects.toThrow(
+      'go: no release workflow yet',
+    );
+  });
+
   it('refuses a folder that already exists', async () => {
     await mkdir(join(cwd, 'widget'));
 

@@ -74,6 +74,12 @@ jobs:
           pnpm format:check
           pnpm test
           pnpm run --if-present build
+      - if: matrix.profile == 'react-app'
+        name: End-to-end tests of the generated project
+        working-directory: ${{ runner.temp }}/generated
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
 
   templates-go:
     runs-on: ubuntu-latest
