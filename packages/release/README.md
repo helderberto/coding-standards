@@ -20,6 +20,8 @@ npm pkg set scripts.release=release
 3. `npm run release -- cut` picks the next version from the entries per Keep a Changelog and SemVer, moves them under it, bumps `package.json`, commits and tags.
 4. `npm run release -- publish` publishes what isn't on npm yet. In a pnpm workspace it packs with pnpm, resolving `workspace:` and `catalog:` versions, and publishes the tarball with npm.
 
+`npm run release -- check --base origin/main` fails when the branch changes a package but its `CHANGELOG.md` lists nothing under `[Unreleased]`, unless the branch releases it. Run it on pull requests. It skips a package's `README.md`, `CHANGELOG.md`, `docs/`, `fixtures/` and tests under `src/`. To count paths outside the package's folder, list them in `package.json`: `"release": { "watch": ["agents/"] }`.
+
 Every command takes `--dry-run`. In a monorepo, `--package <name>` limits a command to one package. `publish --otp <code>` passes a one-time password to npm.
 
 Tags are `vX.Y.Z` in a single-package repo and `<name>@x.y.z` in a monorepo. In GitHub Actions, `cut` writes the releases to `GITHUB_OUTPUT` for a later step to create GitHub releases; [this repo's `release.yml`](https://github.com/helderberto/coding-standards/blob/main/.github/workflows/release.yml) shows how, with npm trusted publishing.
