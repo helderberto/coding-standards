@@ -25,8 +25,9 @@ export const PROFILES: Readonly<Record<string, Profile>> = {
     stack: [
       'Node runs TypeScript with no build',
       'Express 5',
+      'oRPC with OpenAPI per version',
+      'Zod',
       'pino',
-      'zod',
       'helmet',
       ...NODE_TOOLS,
     ],
