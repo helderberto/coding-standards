@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
 ### Added
 
 - Every preset rejects `vi.stubGlobal('fetch')` and `vi.spyOn(globalThis, 'fetch')` in tests. Mock HTTP with MSW.
@@ -63,7 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helderberto/max-params` rule: two parameters at most, not counting `this` or inline callbacks.
 - `ts-library` preset: no extensions on relative imports, browser and Node globals.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.5.0...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.6.0...HEAD
+[0.6.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.5.0...@helderberto/eslint-config@0.6.0
 [0.5.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.4.0...@helderberto/eslint-config@0.5.0
 [0.4.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.3.1...@helderberto/eslint-config@0.4.0
 [0.3.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/eslint-config@0.3.0...@helderberto/eslint-config@0.3.1
