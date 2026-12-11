@@ -18,12 +18,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc"
   },
   "peerDependencies": {
     "lefthook": ">=2"
   },
   "devDependencies": {
+    "@helderberto/tsconfig": "workspace:*",
     "lefthook": "catalog:",
     "vitest": "catalog:"
   },

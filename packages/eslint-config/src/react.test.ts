@@ -43,6 +43,26 @@ describe.each([
       'playwright/no-get-by-title',
     ],
     [
+      'a button without a type',
+      'react/untyped-button.tsx',
+      '@eslint-react/dom-no-missing-button-type',
+    ],
+    [
+      'a new tab link without rel',
+      'react/blank-target.tsx',
+      '@eslint-react/dom-no-unsafe-target-blank',
+    ],
+    [
+      'a context value built on each render',
+      'react/inline-context.tsx',
+      '@eslint-react/no-unstable-context-value',
+    ],
+    [
+      'a default prop built on each render',
+      'react/default-array.tsx',
+      '@eslint-react/no-unstable-default-props',
+    ],
+    [
       'a component with a render helper',
       'react/render-helper.tsx',
       'helderberto/no-render-helpers',
@@ -61,6 +81,7 @@ describe.each([
     ['a component importing without an extension', 'react/counter.tsx'],
     ['a stylesheet import with its extension', 'react/styled.ts'],
     ['a test querying by role through screen', 'react/role-query.test.tsx'],
+    ['stable default props and context values, typed buttons and safe links', 'react/stable.tsx'],
     ['a test clicking through userEvent.setup', 'react/user-event-setup.test.tsx'],
     ['a Playwright spec querying through page', 'react/e2e/home.spec.ts'],
     ['a Playwright spec reading the document head', 'react/e2e/head.spec.ts'],

@@ -34,6 +34,14 @@ export const react = defineConfig(
   { rules: Object.fromEntries(duplicateHookRules) },
   jsxA11y.configs.recommended,
   { ignores: TEST_FILES, rules: { 'helderberto/no-render-helpers': 'error' } },
+  {
+    rules: {
+      '@eslint-react/dom-no-missing-button-type': 'error',
+      '@eslint-react/dom-no-unsafe-target-blank': 'error',
+      '@eslint-react/no-unstable-context-value': 'error',
+      '@eslint-react/no-unstable-default-props': 'error',
+    },
+  },
   { files: TEST_FILES, ignores: E2E_FILES, ...testingLibrary.configs['flat/react'] },
   {
     files: TEST_FILES,

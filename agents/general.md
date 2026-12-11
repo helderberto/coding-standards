@@ -6,7 +6,27 @@ ESLint and Prettier enforce most of the style: braces, two parameters at most, f
 - Write the least code that solves the problem. No abstractions for one use, no options nobody asked for.
 - Change only what the task needs. Match the existing style.
 - No comments, except a short one for a non-obvious why.
-- Use `unknown` and narrow it. Use `as const` objects instead of magic strings, and derive their union with `(typeof X)[keyof typeof X]`.
+- Use `unknown` and narrow it.
+- Name every magic string and number with a constant that says what it means. Use an `as const` object for a set of values, and derive its union with `(typeof X)[keyof typeof X]`. Literals stay only where the value is self-evident: `0`, `1`, `-1`, an index or a percentage of `100`.
+
+  ```ts
+  // Avoid
+  if (user.role === 'admin' && attempts > 5) {
+    await sleep(30000);
+  }
+
+  // Prefer
+  const ROLE = { admin: 'admin', member: 'member' } as const;
+  type Role = (typeof ROLE)[keyof typeof ROLE];
+  const MAX_SIGN_IN_ATTEMPTS = 5;
+  const LOCKOUT_MS = 30_000;
+
+  if (user.role === ROLE.admin && attempts > MAX_SIGN_IN_ATTEMPTS) {
+    await sleep(LOCKOUT_MS);
+  }
+  ```
+
+- Rethrow with the caught error as `cause`, so the stack survives: `throw new Error('Load config', { cause: error })`. Lint enforces it (`preserve-caught-error`). Never `eval` or `new Function`.
 - Don't mutate shared data. Build new arrays and objects with spread, `map` and `toSorted`.
 - Run every tool through a `package.json` script, never `npx`. Dependencies use exact versions.
 - Write commit messages as Conventional Commits (`feat:`, `fix:`, `chore:`). Nothing blocks a commit over its message, but `release draft` reads them to fill the changelog.

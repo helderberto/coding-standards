@@ -68,7 +68,7 @@ Everything works the same with npm and pnpm; with pnpm, swap `npm install -D` fo
 
 ### Written conventions
 
-[`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
+[`agents/`](./agents/) holds what the linters can't enforce, as sections for a project's `AGENTS.md`: [`general.md`](./agents/general.md) plus the profile's file, and [`node-service.md`](./agents/node-service.md) for a long-running Node process. Claude Code reads `AGENTS.md` through a `CLAUDE.md` that contains `@AGENTS.md`.
 
 [Testing](./docs/testing.md) explains how tests work under these standards and links the upstream guides the rules come from: Testing Library, Playwright and MSW. Unit and integration tests mock HTTP with MSW; end-to-end tests stub third parties with Playwright's `page.route`.
 

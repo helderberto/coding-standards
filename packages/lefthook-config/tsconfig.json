@@ -1,0 +1,4 @@
+{
+  "extends": "@helderberto/tsconfig/node-app",
+  "include": ["*.ts"]
+}
