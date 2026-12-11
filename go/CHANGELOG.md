@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `.golangci.yml` enables `containedctx`, `contextcheck`, `errname`, `gochecknoinits`, `nakedret`, `nilnil` and `sloglint` (no mixed key-value and attribute arguments, context methods where a context is in scope), and revive's `deep-exit` beside its default rules.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

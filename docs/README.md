@@ -34,5 +34,6 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0019](./adr/0019-testing-best-practices-lint-rules.md)     | Lint rules from Testing Library, Playwright and MSW guidance                            |
 | [0020](./adr/0020-playwright-allows-raw-locators.md)        | Playwright specs may use `page.locator()`; `no-raw-locators` is dropped                 |
 | [0021](./adr/0021-node-and-react-best-practices.md)         | Node presets check promises with types; React presets add four `@eslint-react` rules    |
+| [0022](./adr/0022-go-best-practices-linters.md)             | Go linters from the Go style guides, and govulncheck in CI                              |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
