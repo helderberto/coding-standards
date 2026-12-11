@@ -23,6 +23,31 @@ describe.each([
     ['an image without alt text', 'react/image.tsx', 'jsx-a11y-x/alt-text'],
     ['a test waiting through vi.waitFor', 'react/vi-wait-for.test.tsx', 'no-restricted-properties'],
     [
+      'a test clicking through fireEvent',
+      'react/fire-event.test.tsx',
+      'testing-library/prefer-user-event',
+    ],
+    [
+      'a test calling userEvent without setup',
+      'react/user-event-direct.test.tsx',
+      'testing-library/prefer-user-event-setup',
+    ],
+    [
+      'a Playwright spec with a CSS locator',
+      'react/e2e/raw-locator.spec.ts',
+      'playwright/no-raw-locators',
+    ],
+    [
+      'a Playwright spec locating by role attribute',
+      'react/e2e/role-attribute.spec.ts',
+      'playwright/prefer-native-locators',
+    ],
+    [
+      'a Playwright spec locating by title',
+      'react/e2e/title.spec.ts',
+      'playwright/no-get-by-title',
+    ],
+    [
       'a component with a render helper',
       'react/render-helper.tsx',
       'helderberto/no-render-helpers',
@@ -41,6 +66,7 @@ describe.each([
     ['a component importing without an extension', 'react/counter.tsx'],
     ['a stylesheet import with its extension', 'react/styled.ts'],
     ['a test querying by role through screen', 'react/role-query.test.tsx'],
+    ['a test clicking through userEvent.setup', 'react/user-event-setup.test.tsx'],
     ['a Playwright spec querying through page', 'react/e2e/home.spec.ts'],
     ['a library render prop passed inline', 'react/inline-render-prop.tsx'],
     ['a test with a render helper', 'react/render-helper.test.tsx'],
