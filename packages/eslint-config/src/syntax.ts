@@ -23,3 +23,9 @@ export const NO_PUSH = {
   selector: "CallExpression[callee.property.name='push']",
   message: 'Build a new array with spread or map instead of push.',
 } as const;
+
+export const NO_FETCH_MOCKS = {
+  selector:
+    "CallExpression[callee.object.name='vi'][callee.property.name='stubGlobal'][arguments.0.value='fetch'], CallExpression[callee.object.name='vi'][callee.property.name='spyOn'][arguments.1.value='fetch']",
+  message: 'Mock HTTP with MSW handlers, not by replacing fetch.',
+} as const;

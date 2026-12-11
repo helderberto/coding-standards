@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Every preset rejects `vi.stubGlobal('fetch')` and `vi.spyOn(globalThis, 'fetch')` in tests. Mock HTTP with MSW.
+- `react-app` and `react-library` require `userEvent` over `fireEvent`, set up with `userEvent.setup()` (`testing-library/prefer-user-event`, `prefer-user-event-setup`).
+- `react-app` and `react-library` reject CSS and XPath locators and `getByTitle` in Playwright specs (`playwright/no-raw-locators`, `prefer-native-locators`, `no-get-by-title`).
+
 ### Fixed
 
 - `helderberto/no-render-helpers` reports a `renderX` function only when it returns JSX. Wrappers that pass JSX to a renderer, like `renderWithProviders`, and non-JSX renderers, like `renderPng`, pass.

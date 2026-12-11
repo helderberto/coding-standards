@@ -38,7 +38,19 @@ export const react = defineConfig(
   {
     files: TEST_FILES,
     ignores: E2E_FILES,
-    rules: { 'no-restricted-properties': ['error', NO_VI_WAIT_FOR] },
+    rules: {
+      'no-restricted-properties': ['error', NO_VI_WAIT_FOR],
+      'testing-library/prefer-user-event': 'error',
+      'testing-library/prefer-user-event-setup': 'error',
+    },
   },
   { files: E2E_FILES, ...playwright.configs['flat/recommended'] },
+  {
+    files: E2E_FILES,
+    rules: {
+      'playwright/no-get-by-title': 'error',
+      'playwright/no-raw-locators': 'error',
+      'playwright/prefer-native-locators': 'error',
+    },
+  },
 );

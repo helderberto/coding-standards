@@ -9,7 +9,14 @@ import tseslint from 'typescript-eslint';
 
 import { maxParams } from './max-params.ts';
 import { noRenderHelpers } from './no-render-helpers.ts';
-import { NO_ENUMS, NO_EXPORT_ALL, NO_LET, NO_PARENT_IMPORTS, NO_PUSH } from './syntax.ts';
+import {
+  NO_ENUMS,
+  NO_EXPORT_ALL,
+  NO_FETCH_MOCKS,
+  NO_LET,
+  NO_PARENT_IMPORTS,
+  NO_PUSH,
+} from './syntax.ts';
 
 export const TEST_FILES = ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'];
 // Playwright and Cypress specs query through `page` or `cy`, and run outside Vitest.
@@ -66,7 +73,15 @@ export const base = ({ extensions, globals }: BaseOptions) =>
     },
     {
       files: TEST_FILES,
-      rules: { 'no-restricted-syntax': ['error', NO_ENUMS, NO_EXPORT_ALL, NO_PARENT_IMPORTS] },
+      rules: {
+        'no-restricted-syntax': [
+          'error',
+          NO_ENUMS,
+          NO_EXPORT_ALL,
+          NO_PARENT_IMPORTS,
+          NO_FETCH_MOCKS,
+        ],
+      },
     },
     { files: TEST_FILES, ignores: E2E_FILES, ...vitest.configs.recommended },
     { files: CONFIG_FILES, rules: { 'import-x/no-default-export': 'off' } },

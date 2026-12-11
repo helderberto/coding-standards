@@ -30,5 +30,6 @@ Each record is short: the decision, why, and what was considered instead. To cha
 | [0015](./adr/0015-go-sync-tool.md)                          | A Go module ships the config files; `go tool standards sync` writes them                |
 | [0016](./adr/0016-go-skips-param-and-file-limits.md)        | Go code has no limits on parameter count or file length                                 |
 | [0017](./adr/0017-language-per-project-type.md)             | TypeScript by default, Go for binaries                                                  |
+| [0019](./adr/0019-testing-best-practices-lint-rules.md)     | Lint rules from Testing Library, Playwright and MSW guidance                            |
 
 New records go in `adr/` as `NNNN-<slug>.md`, added to this table.
