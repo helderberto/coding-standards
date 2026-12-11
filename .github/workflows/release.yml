@@ -1,9 +1,11 @@
 name: Release
 
 # Every push to main runs CI, then releases each package whose CHANGELOG.md lists entries under [Unreleased].
+# Run it by hand to retry a failed publish.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: release
@@ -45,9 +47,9 @@ jobs:
       - if: steps.cut.outputs.releases != '[]'
         # Atomic: a rejected main push must not leave tags behind.
         run: git push --atomic origin HEAD:main --tags
-      # Skips versions already on npm. To retry a failed publish, run `pnpm release publish` locally.
-      - if: steps.cut.outputs.releases != '[]'
-        run: pnpm release publish
+      # Runs every time and skips versions already on npm, so a run retries any earlier failed publish.
+      # One retry covers transient registry errors, such as the provenance log's 500s.
+      - run: pnpm release publish || (sleep 30 && pnpm release publish)
       - if: steps.cut.outputs.releases != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
