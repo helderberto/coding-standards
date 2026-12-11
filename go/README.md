@@ -59,12 +59,15 @@ Every check is a plain command:
 golangci-lint fmt        # format
 golangci-lint run        # lint
 go test -race ./...      # test
+go tool govulncheck ./...  # known vulnerabilities the code calls
 ```
+
+Pin govulncheck with `go get -tool golang.org/x/vuln/cmd/govulncheck`. Run it in CI and on a weekly schedule.
 
 Most Go projects name them in a `Makefile`:
 
 ```make
-.PHONY: fmt lint test
+.PHONY: fmt lint test vuln
 
 fmt:
 	golangci-lint fmt
@@ -74,6 +77,9 @@ lint:
 
 test:
 	go test -race ./...
+
+vuln:
+	go tool govulncheck ./...
 ```
 
 ## Upgrade
