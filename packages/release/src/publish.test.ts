@@ -113,4 +113,30 @@ describe('publish', () => {
     expect(commands(calls)).toEqual(['npm view a@1.0.0 version']);
     expect(logs).toEqual(['a: 1.0.0 is already published', 'b: private, not published']);
   });
+  it('publishes every package when one fails, then fails naming it', async () => {
+    await writeFile(join(root, 'package.json'), JSON.stringify({ workspaces: ['packages/*'] }));
+    await mkdir(join(root, 'packages/a'), { recursive: true });
+    await mkdir(join(root, 'packages/b'), { recursive: true });
+    await writeFile(
+      join(root, 'packages/a/package.json'),
+      JSON.stringify({ name: 'a', version: '1.0.0' }),
+    );
+    await writeFile(
+      join(root, 'packages/b/package.json'),
+      JSON.stringify({ name: 'b', version: '1.0.0' }),
+    );
+    const { run: registry, calls } = registryWith([]);
+    const run: Run = async (command) => {
+      if (command.args[0] === 'publish' && command.cwd.endsWith('packages/a')) {
+        calls.push(command);
+        throw new Error('ENEEDAUTH');
+      }
+      return registry(command);
+    };
+
+    await expect(publish({ root, run, log, dryRun: false })).rejects.toThrow(
+      'a@1.0.0 failed to publish: ENEEDAUTH',
+    );
+    expect(logs).toEqual(['a: failed to publish 1.0.0: ENEEDAUTH', 'b: published 1.0.0']);
+  });
 });

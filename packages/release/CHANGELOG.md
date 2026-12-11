@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `publish` tries every package when one fails, such as a new package without trusted publishing, then fails naming each package that didn't publish.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
