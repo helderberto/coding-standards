@@ -94,6 +94,16 @@ export const base = ({ extensions, globals }: BaseOptions) =>
       },
     },
     { files: TEST_FILES, ignores: E2E_FILES, ...vitest.configs.recommended },
+    {
+      files: TEST_FILES,
+      ignores: E2E_FILES,
+      rules: {
+        'vitest/expect-expect': [
+          'error',
+          { assertFunctionNames: ['expect', 'assert', 'expectTypeOf', 'assertType'] },
+        ],
+      },
+    },
     { files: CONFIG_FILES, rules: { 'import-x/no-default-export': 'off' } },
     prettier,
     // eslint-config-prettier turns curly off, though 'all' never conflicts with Prettier.
