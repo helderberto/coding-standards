@@ -37,7 +37,7 @@ Templates live in [`templates/`](./templates/). A file or folder named with a le
 
 CI keeps the templates working:
 
-- The `templates` job creates a project from every Node profile, with pnpm and with npm. It installs the shared packages built from the same commit, then runs that project's checks. A rule change that breaks a template fails in the same pull request.
+- The `templates` job creates a project from every Node profile with pnpm. It installs the shared packages built from the same commit, then runs that project's checks. A rule change that breaks a template fails in the same pull request. `create --pm npm` still works but goes untested: add `npm` to the job's `pm` matrix to test it again.
 - The `templates-go` job does the same for Go, against the `go/` module in the same commit.
 
 Projects that already exist keep their copy of a template. Anything every project should get later belongs in `sync`, a shared config or `agents/`, not in a template.
