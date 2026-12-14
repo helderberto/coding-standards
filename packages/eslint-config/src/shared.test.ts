@@ -53,6 +53,7 @@ describe.each(PRESETS)('%s preset', (_name, preset) => {
     ['a default export in a config file', 'shared/tool.config.ts'],
     ['a let and a push in a test', 'shared/accumulate.test.ts'],
     ['a test stubbing another global', 'shared/stub-global.test.ts'],
+    ['a test asserting types', 'shared/type-assertion.test.ts'],
     ['a Playwright spec', 'shared/e2e/flow.spec.ts'],
   ])('passes lint on %s', async (_case, file) => {
     expect(await ruleIdsFor({ linter, file })).toEqual([]);

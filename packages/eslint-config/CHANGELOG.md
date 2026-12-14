@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `vitest/expect-expect` counts `expectTypeOf` and `assertType` as assertions, so a type test no longer fails lint. Before, a project had to override the rule itself.
+
 ## [0.8.0] - 2026-12-11
 
 ### Added
