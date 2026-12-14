@@ -113,16 +113,23 @@ describe('check', () => {
       'tsconfig.json',
       'lefthook.yml',
       'AGENTS.md',
+      'CONTRIBUTING.md',
       'src/cli.integration.test.ts',
     ];
 
     expect(await check_(gitWith({ changed }))).toEqual([]);
   });
 
-  it('ignores a package.json that changes only devDependencies and scripts', async () => {
+  it('ignores a package.json that changes only repo tooling fields', async () => {
     const manifest = { name: 'a', version: '1.0.0', devDependencies: { x: '2.0.0' }, scripts: {} };
     await writePackage({ dir: 'packages/a', manifest, changelog: EMPTY });
-    const before = { ...manifest, devDependencies: { x: '1.0.0' }, scripts: { t: 'vitest' } };
+    const before = {
+      ...manifest,
+      devDependencies: { x: '1.0.0' },
+      scripts: { t: 'vitest' },
+      prettier: '@me/prettier-config',
+      release: { watch: ['agents/'] },
+    };
     const base = { 'packages/a/package.json': JSON.stringify(before) };
 
     expect(await check_(gitWith({ changed: ['packages/a/package.json'], base }))).toEqual([]);
