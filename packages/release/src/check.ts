@@ -15,13 +15,13 @@ const UNSHIPPED = [
   /^fixtures\//,
   /^src\/.*\.test\.[cm]?[jt]sx?$/,
   /^\./,
-  /^(AGENTS|CLAUDE)\.md$/,
+  /^(AGENTS|CLAUDE|CONTRIBUTING)\.md$/,
   /^(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|pnpm-workspace\.yaml)$/,
   /^(tsconfig[^/]*\.json|lefthook\.ya?ml|[^/]+\.config\.[cm]?[jt]s)$/,
 ];
 
 // package.json fields that only the repo's own tooling reads.
-const UNSHIPPED_FIELDS = ['devDependencies', 'scripts', 'packageManager'];
+const UNSHIPPED_FIELDS = ['devDependencies', 'scripts', 'packageManager', 'prettier', 'release'];
 
 interface CheckOptions {
   readonly context: Context;
