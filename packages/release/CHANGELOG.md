@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-14
+
 ### Fixed
 
 - `check` also ignores `CONTRIBUTING.md`, and `package.json` changes to the `prettier` and `release` fields. Before, a single-package repo needed a changelog entry when it edited its contributor guide or tool config.
@@ -51,7 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `publish` publishes what npm doesn't have yet, through trusted publishing in CI.
 - `publish` hands npm the terminal, so npm can ask for 2FA, and `--otp <code>` passes a one-time password.
 
-[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.2...HEAD
+[unreleased]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.3...HEAD
+[0.2.3]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.2...@helderberto/release@0.2.3
 [0.2.2]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.1...@helderberto/release@0.2.2
 [0.2.1]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.2.0...@helderberto/release@0.2.1
 [0.2.0]: https://github.com/helderberto/coding-standards/compare/@helderberto/release@0.1.2...@helderberto/release@0.2.0
